@@ -1,0 +1,73 @@
+{
+  "OS": "Microsoft Windows 10.0.26300",
+  "Framework": ".NET 10.0.16",
+  "RequestedSeconds": 20,
+  "Cycles": 5,
+  "Results": [
+    {
+      "Cycle": 1,
+      "Clients": 256,
+      "Elapsed": 20.2634136,
+      "Replies": 3772451,
+      "Sends": 7544902,
+      "Allocation": 10659968,
+      "LiveHeap": 8360136,
+      "WorkingSet": 53792768,
+      "Handles": 441,
+      "ServerCloses": 256,
+      "AgentCloses": 256
+    },
+    {
+      "Cycle": 2,
+      "Clients": 256,
+      "Elapsed": 20.1272213,
+      "Replies": 4001336,
+      "Sends": 8002672,
+      "Allocation": 2472120,
+      "LiveHeap": 8631264,
+      "WorkingSet": 57253888,
+      "Handles": 415,
+      "ServerCloses": 512,
+      "AgentCloses": 512
+    },
+    {
+      "Cycle": 3,
+      "Clients": 256,
+      "Elapsed": 20.0912724,
+      "Replies": 4430583,
+      "Sends": 8861166,
+      "Allocation": 2212448,
+      "LiveHeap": 8704616,
+      "WorkingSet": 54657024,
+      "Handles": 387,
+      "ServerCloses": 768,
+      "AgentCloses": 768
+    },
+    {
+      "Cycle": 4,
+      "Clients": 256,
+      "Elapsed": 20.1243521,
+      "Replies": 4271945,
+      "Sends": 8543890,
+      "Allocation": 2349784,
+      "LiveHeap": 8806160,
+      "WorkingSet": 57823232,
+      "Handles": 387,
+      "ServerCloses": 1024,
+      "AgentCloses": 1024
+    },
+    {
+      "Cycle": 5,
+      "Clients": 256,
+      "Elapsed": 20.7299443,
+      "Replies": 2331987,
+      "Sends": 4663974,
+      "Allocation": 2212920,
+      "LiveHeap": 8785144,
+      "WorkingSet": 57729024,
+      "Handles": 385,
+      "ServerCloses": 1280,
+      "AgentCloses": 1280
+    }
+  ]
+}

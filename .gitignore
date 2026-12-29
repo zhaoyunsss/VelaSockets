@@ -1,0 +1,16 @@
+bin/
+obj/
+.vs/
+.idea/
+*.user
+*.suo
+artifacts/
+TestResults/
+*.trx
+*.nettrace
+*.dmp
+*.nupkg
+*.snupkg
+.env
+.env.*
+!third_party/SpscBuffers/SpscBuffers.0.1.0.nupkg

@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 1055" width="1260" height="1055" role="img" aria-labelledby="title desc">
+<title id="title">SpscSockets 与原生 Socket 的回环吞吐比</title>
+<desc id="desc">点表示各自多轮吞吐量中位数之比，横线表示同轮配对吞吐比从最小到最大。深色竖线为原生 Socket 的 100%。</desc>
+<style>text {font-family:'Segoe UI','Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#142d3e;font-size:17px;font-variant-numeric:tabular-nums} .small{font-size:15px;fill:#506779}.bold{font-weight:650}.right{text-anchor:end}.center{text-anchor:middle}</style>
+<rect width="1260" height="1055" fill="#ffffff"/>
+<text x="36" y="48" class="bold" style="font-size:29px">SpscSockets  /  原生 Socket</text>
+<text x="36" y="81" class="small">同机吞吐量　·　.NET 10　·　原生基准为 100%　·　数值越高越好</text>
+<line x1="36" x2="1224" y1="100" y2="100" stroke="#ccdae2"/>
+<text x="36" y="138" class="bold">测试场景</text>
+<rect x='26' y='172' width='1208' height='42' fill='#f2f6f8'/>
+<text x='36' y='199'>TCP  ·  64 B 回显</text>
+<text x='36' y='242'>TCP  ·  4 KiB 回显</text>
+<rect x='26' y='258' width='1208' height='42' fill='#f2f6f8'/>
+<text x='36' y='285'>TCP  ·  8 路并发</text>
+<text x='36' y='328'>TCP  ·  长度分帧</text>
+<rect x='26' y='344' width='1208' height='42' fill='#f2f6f8'/>
+<text x='36' y='371'>TCP  ·  中文文本</text>
+<text x='36' y='414'>TCP  ·  8 路群发</text>
+<rect x='26' y='430' width='1208' height='42' fill='#f2f6f8'/>
+<text x='36' y='457'>TCP  ·  突发写入</text>
+<text x='36' y='500'>TCP  ·  持续接收</text>
+<rect x='26' y='516' width='1208' height='42' fill='#f2f6f8'/>
+<text x='36' y='543'>TCP  ·  16 KiB 发送</text>
+<text x='36' y='586'>TCP  ·  64 B 发送</text>
+<rect x='26' y='602' width='1208' height='42' fill='#f2f6f8'/>
+<text x='36' y='629'>TCP  ·  发送事件</text>
+<text x='36' y='672'>UDP  ·  64 B 回显</text>
+<rect x='26' y='688' width='1208' height='42' fill='#f2f6f8'/>
+<text x='36' y='715'>UDP  ·  1,200 B 回显</text>
+<text x='36' y='758'>UDP  ·  中文文本</text>
+<rect x='26' y='774' width='1208' height='42' fill='#f2f6f8'/>
+<text x='36' y='801'>UDP  ·  纯单播</text>
+<text x='36' y='844'>UDP  ·  固定对端</text>
+<rect x='26' y='860' width='1208' height='42' fill='#f2f6f8'/>
+<text x='36' y='887'>UDP  ·  设备会话</text>
+<text x='36' y='930'>UDP  ·  收发同时开启</text>
+<rect x='26' y='946' width='1208' height='42' fill='#f2f6f8'/>
+<text x='36' y='973'>UDP  ·  只发送</text>
+<text class='bold center' x='450' y='128' style='fill:#086795'>Windows x64</text>
+<line x1='270' x2='270' y1='171' y2='989' stroke='#d2dde3'/>
+<text class='small center' x='270' y='157'>30%</text>
+<line x1='450' x2='450' y1='171' y2='989' stroke='#6a8391'/>
+<text class='small center' x='450' y='157'>100%</text>
+<line x1='630' x2='630' y1='171' y2='989' stroke='#d2dde3'/>
+<text class='small center' x='630' y='157'>170%</text>
+<line x1='424' x2='424' y1='171' y2='989' stroke='#b47429' stroke-dasharray='4 4'/>
+<g><title>tcp64  97.2%  [72.6%, 132.0%]</title>
+<line x1='380' x2='532' y1='193' y2='193' stroke='#086795' stroke-opacity='0.5' stroke-width='4' stroke-linecap='round'/>
+<circle cx='443' cy='193' r='6' fill='#086795' stroke='white' stroke-width='1.5'/>
+<text class='bold right' x='715' y='199' style='fill:#086795'>97.2%</text></g>
+<g><title>tcp4096  87.2%  [39.9%, 130.7%]</title>
+<line x1='296' x2='529' y1='236' y2='236' stroke='#086795' stroke-opacity='0.5' stroke-width='4' stroke-linecap='round'/>
+<circle cx='417' cy='236' r='6' fill='#086795' stroke='white' stroke-width='1.5'/>
+<text class='bold right' x='715' y='242' style='fill:#086795'>87.2%</text></g>
+<g><title>tcp8x64  109.7%  [90.1%, 141.7%]</title>
+<line x1='424' x2='557' y1='279' y2='279' stroke='#086795' stroke-opacity='0.5' stroke-width='4' stroke-linecap='round'/>
+<circle cx='475' cy='279' r='6' fill='#086795' stroke='white' stroke-width='1.5'/>
+<text class='bold right' x='715' y='285' style='fill:#086795'>109.7%</text></g>
+<g><title>tcp-frame  99.5%  [85.2%, 110.3%]</title>
+<line x1='412' x2='476' y1='322' y2='322' stroke='#086795' stroke-opacity='0.5' stroke-width='4' stroke-linecap='round'/>
+<circle cx='449' cy='322' r='6' fill='#086795' stroke='white' stroke-width='1.5'/>
+<text class='bold right' x='715' y='328' style='fill:#086795'>99.5%</text></g>
+<g><title>tcp-text  100.0%  [90.1%, 107.1%]</title>
+<line x1='424' x2='468' y1='365' y2='365' stroke='#086795' stroke-opacity='0.5' stroke-width='4' stroke-linecap='round'/>
+<circle cx='450' cy='365' r='6' fill='#086795' stroke='white' stroke-width='1.5'/>
+<text class='bold right' x='715' y='371' style='fill:#086795'>100.0%</text></g>
+<g><title>tcp-fanout  91.2%  [78.6%, 118.0%]</title>
+<line x1='395' x2='496' y1='408' y2='408' stroke='#086795' stroke-opacity='0.5' stroke-width='4' stroke-linecap='round'/>
+<circle cx='427' cy='408' r='6' fill='#086795' stroke='white' stroke-width='1.5'/>
+<text class='bold right' x='715' y='414' style='fill:#086795'>91.2%</text></g>
+<g><title>tcp-burst  103.7%  [87.6%, 108.5%]</title>
+<line x1='418' x2='472' y1='451' y2='451' stroke='#086795' stroke-opacity='0.5' stroke-width='4' stroke-linecap='round'/>
+<circle cx='460' cy='451' r='6' fill='#086795' stroke='white' stroke-width='1.5'/>
+<text class='bold right' x='715' y='457' style='fill:#086795'>103.7%</text></g>
+<g><title>tcp-rx  96.8%  [82.7%, 101.5%]</title>
+<line x1='406' x2='454' y1='494' y2='494' stroke='#086795' stroke-opacity='0.5' stroke-width='4' stroke-linecap='round'/>
+<circle cx='442' cy='494' r='6' fill='#086795' stroke='white' stroke-width='1.5'/>
+<text class='bold right' x='715' y='500' style='fill:#086795'>96.8%</text></g>
+<g><title>tcp-tx  104.7%  [75.4%, 124.7%]</title>
+<line x1='387' x2='514' y1='537' y2='537' stroke='#086795' stroke-opacity='0.5' stroke-width='4' stroke-linecap='round'/>
+<circle cx='462' cy='537' r='6' fill='#086795' stroke='white' stroke-width='1.5'/>
+<text class='bold right' x='715' y='543' style='fill:#086795'>104.7%</text></g>
+<g><title>tcp-tx64  99.9%  [93.2%, 107.2%]</title>
+<line x1='432' x2='468' y1='580' y2='580' stroke='#086795' stroke-opacity='0.5' stroke-width='4' stroke-linecap='round'/>
+<circle cx='450' cy='580' r='6' fill='#086795' stroke='white' stroke-width='1.5'/>
+<text class='bold right' x='715' y='586' style='fill:#086795'>99.9%</text></g>
+<g><title>tcp-events  97.0%  [92.0%, 100.8%]</title>
+<line x1='429' x2='452' y1='623' y2='623' stroke='#086795' stroke-opacity='0.5' stroke-width='4' stroke-linecap='round'/>
+<circle cx='442' cy='623' r='6' fill='#086795' stroke='white' stroke-width='1.5'/>
+<text class='bold right' x='715' y='629' style='fill:#086795'>97.0%</text></g>
+<g><title>udp64  95.5%  [89.4%, 106.0%]</title>
+<line x1='423' x2='465' y1='666' y2='666' stroke='#086795' stroke-opacity='0.5' stroke-width='4' stroke-linecap='round'/>
+<circle cx='438' cy='666' r='6' fill='#086795' stroke='white' stroke-width='1.5'/>
+<text class='bold right' x='715' y='672' style='fill:#086795'>95.5%</text></g>
+<g><title>udp1200  101.9%  [88.0%, 121.9%]</title>
+<line x1='419' x2='506' y1='709' y2='709' stroke='#086795' stroke-opacity='0.5' stroke-width='4' stroke-linecap='round'/>
+<circle cx='455' cy='709' r='6' fill='#086795' stroke='white' stroke-width='1.5'/>
+<text class='bold right' x='715' y='715' style='fill:#086795'>101.9%</text></g>
+<g><title>udp-text  86.5%  [74.1%, 103.0%]</title>
+<line x1='383' x2='458' y1='752' y2='752' stroke='#086795' stroke-opacity='0.5' stroke-width='4' stroke-linecap='round'/>
+<circle cx='415' cy='752' r='6' fill='#086795' stroke='white' stroke-width='1.5'/>
+<text class='bold right' x='715' y='758' style='fill:#086795'>86.5%</text></g>
+<g><title>udp-fast  98.0%  [92.0%, 99.7%]</title>
+<line x1='429' x2='449' y1='795' y2='795' stroke='#086795' stroke-opacity='0.5' stroke-width='4' stroke-linecap='round'/>
+<circle cx='445' cy='795' r='6' fill='#086795' stroke='white' stroke-width='1.5'/>
+<text class='bold right' x='715' y='801' style='fill:#086795'>98.0%</text></g>
+<g><title>udp-fixed  99.9%  [65.2%, 104.7%]</title>
+<line x1='360' x2='462' y1='838' y2='838' stroke='#086795' stroke-opacity='0.5' stroke-width='4' stroke-linecap='round'/>
+<circle cx='450' cy='838' r='6' fill='#086795' stroke='white' stroke-width='1.5'/>
+<text class='bold right' x='715' y='844' style='fill:#086795'>99.9%</text></g>
+<g><title>udp-session  99.6%  [92.8%, 103.3%]</title>
+<line x1='432' x2='458' y1='881' y2='881' stroke='#086795' stroke-opacity='0.5' stroke-width='4' stroke-linecap='round'/>
+<circle cx='449' cy='881' r='6' fill='#086795' stroke='white' stroke-width='1.5'/>
+<text class='bold right' x='715' y='887' style='fill:#086795'>99.6%</text></g>
+<g><title>udp-duplex  101.2%  [95.2%, 105.2%]</title>
+<line x1='438' x2='463' y1='924' y2='924' stroke='#086795' stroke-opacity='0.5' stroke-width='4' stroke-linecap='round'/>
+<circle cx='453' cy='924' r='6' fill='#086795' stroke='white' stroke-width='1.5'/>
+<text class='bold right' x='715' y='930' style='fill:#086795'>101.2%</text></g>
+<g><title>udp-tx  99.6%  [86.9%, 104.0%]</title>
+<line x1='416' x2='460' y1='967' y2='967' stroke='#086795' stroke-opacity='0.5' stroke-width='4' stroke-linecap='round'/>
+<circle cx='449' cy='967' r='6' fill='#086795' stroke='white' stroke-width='1.5'/>
+<text class='bold right' x='715' y='973' style='fill:#086795'>99.6%</text></g>
+<text class='bold center' x='952' y='128' style='fill:#087661'>Ubuntu 24.04  ·  实体机</text>
+<line x1='772' x2='772' y1='171' y2='989' stroke='#d2dde3'/>
+<text class='small center' x='772' y='157'>30%</text>
+<line x1='952' x2='952' y1='171' y2='989' stroke='#6a8391'/>
+<text class='small center' x='952' y='157'>100%</text>
+<line x1='1132' x2='1132' y1='171' y2='989' stroke='#d2dde3'/>
+<text class='small center' x='1132' y='157'>170%</text>
+<line x1='926' x2='926' y1='171' y2='989' stroke='#b47429' stroke-dasharray='4 4'/>
+<g><title>tcp64  96.6%  [76.5%, 132.6%]</title>
+<line x1='891' x2='1036' y1='193' y2='193' stroke='#087661' stroke-opacity='0.5' stroke-width='4' stroke-linecap='round'/>
+<circle cx='943' cy='193' r='6' fill='#087661' stroke='white' stroke-width='1.5'/>
+<text class='bold right' x='1217' y='199' style='fill:#087661'>96.6%</text></g>
+<g><title>tcp4096  97.1%  [82.8%, 103.8%]</title>
+<line x1='908' x2='962' y1='236' y2='236' stroke='#087661' stroke-opacity='0.5' stroke-width='4' stroke-linecap='round'/>
+<circle cx='945' cy='236' r='6' fill='#087661' stroke='white' stroke-width='1.5'/>
+<text class='bold right' x='1217' y='242' style='fill:#087661'>97.1%</text></g>
+<g><title>tcp8x64  95.0%  [92.2%, 102.4%]</title>
+<line x1='932' x2='958' y1='279' y2='279' stroke='#087661' stroke-opacity='0.5' stroke-width='4' stroke-linecap='round'/>
+<circle cx='939' cy='279' r='6' fill='#087661' stroke='white' stroke-width='1.5'/>
+<text class='bold right' x='1217' y='285' style='fill:#087661'>95.0%</text></g>
+<g><title>tcp-frame  97.5%  [86.4%, 101.3%]</title>
+<line x1='917' x2='955' y1='322' y2='322' stroke='#087661' stroke-opacity='0.5' stroke-width='4' stroke-linecap='round'/>
+<circle cx='946' cy='322' r='6' fill='#087661' stroke='white' stroke-width='1.5'/>
+<text class='bold right' x='1217' y='328' style='fill:#087661'>97.5%</text></g>
+<g><title>tcp-text  96.1%  [79.1%, 114.9%]</title>
+<line x1='898' x2='990' y1='365' y2='365' stroke='#087661' stroke-opacity='0.5' stroke-width='4' stroke-linecap='round'/>
+<circle cx='942' cy='365' r='6' fill='#087661' stroke='white' stroke-width='1.5'/>
+<text class='bold right' x='1217' y='371' style='fill:#087661'>96.1%</text></g>
+<g><title>tcp-fanout  97.0%  [93.7%, 104.0%]</title>
+<line x1='936' x2='962' y1='408' y2='408' stroke='#087661' stroke-opacity='0.5' stroke-width='4' stroke-linecap='round'/>
+<circle cx='944' cy='408' r='6' fill='#087661' stroke='white' stroke-width='1.5'/>
+<text class='bold right' x='1217' y='414' style='fill:#087661'>97.0%</text></g>
+<g><title>tcp-burst  99.9%  [95.7%, 104.4%]</title>
+<line x1='941' x2='963' y1='451' y2='451' stroke='#087661' stroke-opacity='0.5' stroke-width='4' stroke-linecap='round'/>
+<circle cx='952' cy='451' r='6' fill='#087661' stroke='white' stroke-width='1.5'/>
+<text class='bold right' x='1217' y='457' style='fill:#087661'>99.9%</text></g>
+<g><title>tcp-rx  100.3%  [84.5%, 103.8%]</title>
+<line x1='912' x2='962' y1='494' y2='494' stroke='#087661' stroke-opacity='0.5' stroke-width='4' stroke-linecap='round'/>
+<circle cx='953' cy='494' r='6' fill='#087661' stroke='white' stroke-width='1.5'/>
+<text class='bold right' x='1217' y='500' style='fill:#087661'>100.3%</text></g>
+<g><title>tcp-tx  99.2%  [96.1%, 100.8%]</title>
+<line x1='942' x2='954' y1='537' y2='537' stroke='#087661' stroke-opacity='0.5' stroke-width='4' stroke-linecap='round'/>
+<circle cx='950' cy='537' r='6' fill='#087661' stroke='white' stroke-width='1.5'/>
+<text class='bold right' x='1217' y='543' style='fill:#087661'>99.2%</text></g>
+<g><title>tcp-tx64  97.8%  [96.0%, 100.7%]</title>
+<line x1='942' x2='954' y1='580' y2='580' stroke='#087661' stroke-opacity='0.5' stroke-width='4' stroke-linecap='round'/>
+<circle cx='946' cy='580' r='6' fill='#087661' stroke='white' stroke-width='1.5'/>
+<text class='bold right' x='1217' y='586' style='fill:#087661'>97.8%</text></g>
+<g><title>tcp-events  94.3%  [91.8%, 97.6%]</title>
+<line x1='931' x2='946' y1='623' y2='623' stroke='#087661' stroke-opacity='0.5' stroke-width='4' stroke-linecap='round'/>
+<circle cx='937' cy='623' r='6' fill='#087661' stroke='white' stroke-width='1.5'/>
+<text class='bold right' x='1217' y='629' style='fill:#087661'>94.3%</text></g>
+<g><title>udp64  98.8%  [89.6%, 107.6%]</title>
+<line x1='925' x2='972' y1='666' y2='666' stroke='#087661' stroke-opacity='0.5' stroke-width='4' stroke-linecap='round'/>
+<circle cx='949' cy='666' r='6' fill='#087661' stroke='white' stroke-width='1.5'/>
+<text class='bold right' x='1217' y='672' style='fill:#087661'>98.8%</text></g>
+<g><title>udp1200  97.2%  [92.8%, 112.8%]</title>
+<line x1='933' x2='985' y1='709' y2='709' stroke='#087661' stroke-opacity='0.5' stroke-width='4' stroke-linecap='round'/>
+<circle cx='945' cy='709' r='6' fill='#087661' stroke='white' stroke-width='1.5'/>
+<text class='bold right' x='1217' y='715' style='fill:#087661'>97.2%</text></g>
+<g><title>udp-text  99.3%  [90.9%, 111.1%]</title>
+<line x1='929' x2='980' y1='752' y2='752' stroke='#087661' stroke-opacity='0.5' stroke-width='4' stroke-linecap='round'/>
+<circle cx='950' cy='752' r='6' fill='#087661' stroke='white' stroke-width='1.5'/>
+<text class='bold right' x='1217' y='758' style='fill:#087661'>99.3%</text></g>
+<g><title>udp-fast  99.5%  [90.6%, 105.0%]</title>
+<line x1='928' x2='965' y1='795' y2='795' stroke='#087661' stroke-opacity='0.5' stroke-width='4' stroke-linecap='round'/>
+<circle cx='951' cy='795' r='6' fill='#087661' stroke='white' stroke-width='1.5'/>
+<text class='bold right' x='1217' y='801' style='fill:#087661'>99.5%</text></g>
+<g><title>udp-fixed  88.9%  [83.0%, 94.8%]</title>
+<line x1='908' x2='939' y1='838' y2='838' stroke='#087661' stroke-opacity='0.5' stroke-width='4' stroke-linecap='round'/>
+<circle cx='923' cy='838' r='6' fill='#087661' stroke='white' stroke-width='1.5'/>
+<text class='bold right' x='1217' y='844' style='fill:#087661'>88.9%</text></g>
+<g><title>udp-session  92.9%  [88.2%, 108.5%]</title>
+<line x1='922' x2='974' y1='881' y2='881' stroke='#087661' stroke-opacity='0.5' stroke-width='4' stroke-linecap='round'/>
+<circle cx='934' cy='881' r='6' fill='#087661' stroke='white' stroke-width='1.5'/>
+<text class='bold right' x='1217' y='887' style='fill:#087661'>92.9%</text></g>
+<g><title>udp-duplex  98.9%  [93.8%, 100.6%]</title>
+<line x1='936' x2='954' y1='924' y2='924' stroke='#087661' stroke-opacity='0.5' stroke-width='4' stroke-linecap='round'/>
+<circle cx='949' cy='924' r='6' fill='#087661' stroke='white' stroke-width='1.5'/>
+<text class='bold right' x='1217' y='930' style='fill:#087661'>98.9%</text></g>
+<g><title>udp-tx  96.7%  [95.3%, 98.3%]</title>
+<line x1='940' x2='948' y1='967' y2='967' stroke='#087661' stroke-opacity='0.5' stroke-width='4' stroke-linecap='round'/>
+<circle cx='943' cy='967' r='6' fill='#087661' stroke='white' stroke-width='1.5'/>
+<text class='bold right' x='1217' y='973' style='fill:#087661'>96.7%</text></g>
+<text class='small' x='36' y='1031'>圆点为吞吐中位数之比，横线为同轮配对比例的最小值至最大值。虚线为本次采用的 90% 工程目标。</text></svg>

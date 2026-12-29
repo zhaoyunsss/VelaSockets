@@ -1,0 +1,73 @@
+{
+  "OS": "Ubuntu 24.04.4 LTS",
+  "Framework": ".NET 10.0.16",
+  "RequestedSeconds": 20,
+  "Cycles": 5,
+  "Results": [
+    {
+      "Cycle": 1,
+      "Clients": 256,
+      "Elapsed": 20.136004,
+      "Replies": 2058292,
+      "Sends": 4116584,
+      "Allocation": 10741896,
+      "LiveHeap": 8607928,
+      "WorkingSet": 60440576,
+      "Handles": 65,
+      "ServerCloses": 256,
+      "AgentCloses": 256
+    },
+    {
+      "Cycle": 2,
+      "Clients": 256,
+      "Elapsed": 20.0442,
+      "Replies": 2001575,
+      "Sends": 4003150,
+      "Allocation": 2066216,
+      "LiveHeap": 8793728,
+      "WorkingSet": 67301376,
+      "Handles": 84,
+      "ServerCloses": 512,
+      "AgentCloses": 512
+    },
+    {
+      "Cycle": 3,
+      "Clients": 256,
+      "Elapsed": 20.0411374,
+      "Replies": 2048801,
+      "Sends": 4097602,
+      "Allocation": 1929600,
+      "LiveHeap": 8869176,
+      "WorkingSet": 70746112,
+      "Handles": 86,
+      "ServerCloses": 768,
+      "AgentCloses": 768
+    },
+    {
+      "Cycle": 4,
+      "Clients": 256,
+      "Elapsed": 20.0373118,
+      "Replies": 2009879,
+      "Sends": 4019758,
+      "Allocation": 2128432,
+      "LiveHeap": 8939800,
+      "WorkingSet": 73986048,
+      "Handles": 86,
+      "ServerCloses": 1024,
+      "AgentCloses": 1024
+    },
+    {
+      "Cycle": 5,
+      "Clients": 256,
+      "Elapsed": 20.0374652,
+      "Replies": 2045341,
+      "Sends": 4090682,
+      "Allocation": 1894112,
+      "LiveHeap": 8961232,
+      "WorkingSet": 76308480,
+      "Handles": 86,
+      "ServerCloses": 1280,
+      "AgentCloses": 1280
+    }
+  ]
+}

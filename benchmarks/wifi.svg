@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="620" viewBox="0 0 1120 620" role="img" aria-labelledby="title description">
+<title id="title">Wi-Fi 两机吞吐实测</title>
+<desc id="description">相对两端都使用原生 Socket，蓝色为只在服务端使用库，绿色为两端都使用库，横线为两端都使用库的配对比例范围。</desc>
+<style>text{font-family:'Segoe UI','Microsoft YaHei','Noto Sans CJK SC',sans-serif;font-size:17px;fill:#173547;font-variant-numeric:tabular-nums}.subtitle{font-size:15px;fill:#536d7d}.value{font-weight:650;text-anchor:end}.center{text-anchor:middle}.one{fill:#27589d}.both{fill:#00765e}</style>
+<rect width="1120" height="620" rx="10" fill="#fff"/>
+<text x="32" y="46" style="font-weight:700;font-size:28px">SpscSockets  /  Wi-Fi 两机吞吐实测</text>
+<text x="32" y="79" class="subtitle">Windows ↔ Ubuntu　·　相对两端原生 Socket 的速率　·　越高越好</text>
+<line x1="32" x2="1088" y1="100" y2="100" stroke="#cddce3"/>
+<text x="32" y="144" style="font-weight:650">场景</text>
+<text x="923" y="144" class="value one">仅服务端</text>
+<text x="1070" y="144" class="value both">两端都用库</text>
+<rect x='21' width='1078' y='172' height='54' fill='#f1f6f8'/>
+<rect x='21' width='1078' y='280' height='54' fill='#f1f6f8'/>
+<rect x='21' width='1078' y='388' height='54' fill='#f1f6f8'/>
+<rect x='21' width='1078' y='496' height='54' fill='#f1f6f8'/>
+<line x1='222' x2='222' y1='172' y2='550' stroke='#cddce3' stroke-width='1.5' />
+<text x='222' y='145' class='subtitle center'>60%</text>
+<line x1='407' x2='407' y1='172' y2='550' stroke='#aa6a25' stroke-width='1.5' stroke-dasharray='4 5'/>
+<line x1='469' x2='469' y1='172' y2='550' stroke='#597888' stroke-width='1.5' />
+<text x='469' y='145' class='subtitle center'>100%</text>
+<line x1='778' x2='778' y1='172' y2='550' stroke='#cddce3' stroke-width='1.5' />
+<text x='778' y='145' class='subtitle center'>150%</text>
+<g><title>TCP 64 B　单端 102.9%　双端 98.4%　双端同轮范围 86.6–127.3%</title>
+<text x='32' y='205'>TCP 64 B</text>
+<line x1='386' x2='638' y1='205' y2='205' stroke='#70b3a3' stroke-width='4' stroke-linecap='round'/>
+<circle cx='487' cy='192' r='5.5' class='one' stroke='white' stroke-width='1.3'/>
+<circle cx='459' cy='205' r='6.5' class='both' stroke='white' stroke-width='1.5'/>
+<text x='923' y='205' class='value one'>102.9%</text><text x='1070' y='205' class='value both'>98.4%</text></g>
+<g><title>TCP 4 KiB　单端 99.3%　双端 100.9%　双端同轮范围 82.1–110.7%</title>
+<text x='32' y='259'>TCP 4 KiB</text>
+<line x1='358' x2='535' y1='259' y2='259' stroke='#70b3a3' stroke-width='4' stroke-linecap='round'/>
+<circle cx='465' cy='246' r='5.5' class='one' stroke='white' stroke-width='1.3'/>
+<circle cx='475' cy='259' r='6.5' class='both' stroke='white' stroke-width='1.5'/>
+<text x='923' y='259' class='value one'>99.3%</text><text x='1070' y='259' class='value both'>100.9%</text></g>
+<g><title>TCP 中文文本　单端 99.8%　双端 110.7%　双端同轮范围 104.1–144.4%</title>
+<text x='32' y='313'>TCP 中文文本</text>
+<line x1='494' x2='743' y1='313' y2='313' stroke='#70b3a3' stroke-width='4' stroke-linecap='round'/>
+<circle cx='468' cy='300' r='5.5' class='one' stroke='white' stroke-width='1.3'/>
+<circle cx='535' cy='313' r='6.5' class='both' stroke='white' stroke-width='1.5'/>
+<text x='923' y='313' class='value one'>99.8%</text><text x='1070' y='313' class='value both'>110.7%</text></g>
+<g><title>UDP 64 B　单端 97.2%　双端 97.2%　双端同轮范围 81.5–105.3%</title>
+<text x='32' y='367'>UDP 64 B</text>
+<line x1='355' x2='502' y1='367' y2='367' stroke='#70b3a3' stroke-width='4' stroke-linecap='round'/>
+<circle cx='452' cy='354' r='5.5' class='one' stroke='white' stroke-width='1.3'/>
+<circle cx='452' cy='367' r='6.5' class='both' stroke='white' stroke-width='1.5'/>
+<text x='923' y='367' class='value one'>97.2%</text><text x='1070' y='367' class='value both'>97.2%</text></g>
+<g><title>UDP 1,200 B　单端 106.0%　双端 93.8%　双端同轮范围 65.7–123.7%</title>
+<text x='32' y='421'>UDP 1,200 B</text>
+<line x1='257' x2='616' y1='421' y2='421' stroke='#70b3a3' stroke-width='4' stroke-linecap='round'/>
+<circle cx='506' cy='408' r='5.5' class='one' stroke='white' stroke-width='1.3'/>
+<circle cx='431' cy='421' r='6.5' class='both' stroke='white' stroke-width='1.5'/>
+<text x='923' y='421' class='value one'>106.0%</text><text x='1070' y='421' class='value both'>93.8%</text></g>
+<g><title>TCP 上传　单端 107.2%　双端 117.0%　双端同轮范围 77.2–145.6%</title>
+<text x='32' y='475'>TCP 上传</text>
+<line x1='328' x2='751' y1='475' y2='475' stroke='#70b3a3' stroke-width='4' stroke-linecap='round'/>
+<circle cx='514' cy='462' r='5.5' class='one' stroke='white' stroke-width='1.3'/>
+<circle cx='574' cy='475' r='6.5' class='both' stroke='white' stroke-width='1.5'/>
+<text x='923' y='475' class='value one'>107.2%</text><text x='1070' y='475' class='value both'>117.0%</text></g>
+<g><title>TCP 下载　单端 83.8%　双端 92.3%　双端同轮范围 66.2–140.7%</title>
+<text x='32' y='529'>TCP 下载</text>
+<line x1='261' x2='721' y1='529' y2='529' stroke='#70b3a3' stroke-width='4' stroke-linecap='round'/>
+<circle cx='369' cy='516' r='5.5' class='one' stroke='white' stroke-width='1.3'/>
+<circle cx='421' cy='529' r='6.5' class='both' stroke='white' stroke-width='1.5'/>
+<text x='923' y='529' class='value one'>83.8%</text><text x='1070' y='529' class='value both'>92.3%</text></g>
+<text x='32' y='592' class='subtitle'>圆点表示多轮速率中位数之比。横线表示双端组相对原生的同轮范围。虚线标出 90% 工程目标。</text></svg>

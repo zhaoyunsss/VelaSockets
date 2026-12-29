@@ -1,0 +1,580 @@
+{
+  "environment": {
+    "OS": "Microsoft Windows 10.0.26300",
+    "Framework": ".NET 10.0.16",
+    "Utc": "2026-12-29T08:22:47.9761208+00:00",
+    "Rounds": 7,
+    "WarmupMs": 600,
+    "DurationMs": 260,
+    "Batch": 256
+  },
+  "samples": [
+    {
+      "Name": "receive-1",
+      "Round": 1,
+      "Messages": 42085120,
+      "Seconds": 0.2600003,
+      "Allocated": 0,
+      "NsPerMessage": 6.177962662337663,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "send-event",
+      "Round": 1,
+      "Messages": 54547200,
+      "Seconds": 0.2600001,
+      "Allocated": 0,
+      "NsPerMessage": 4.7665159714889125,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "prefix-merged",
+      "Round": 1,
+      "Messages": 27300352,
+      "Seconds": 0.2600008,
+      "Allocated": 0,
+      "NsPerMessage": 9.523716031207215,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "prefix-split",
+      "Round": 1,
+      "Messages": 8408064,
+      "Seconds": 0.2600003,
+      "Allocated": 0,
+      "NsPerMessage": 30.922730845055415,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "lines-merged",
+      "Round": 1,
+      "Messages": 20407296,
+      "Seconds": 0.2600016,
+      "Allocated": 0,
+      "NsPerMessage": 12.740619825380099,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "fixed-merged",
+      "Round": 1,
+      "Messages": 27353600,
+      "Seconds": 0.260001,
+      "Allocated": 0,
+      "NsPerMessage": 9.505183961160505,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "binary-prefix",
+      "Round": 1,
+      "Messages": 84462848,
+      "Seconds": 0.2600001,
+      "Allocated": 0,
+      "NsPerMessage": 3.0782776825143285,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "utf8-prefix",
+      "Round": 1,
+      "Messages": 9381632,
+      "Seconds": 0.2600068,
+      "Allocated": 0,
+      "NsPerMessage": 27.71445309302262,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "spsc-pair",
+      "Round": 1,
+      "Messages": 86761984,
+      "Seconds": 0.2600005,
+      "Allocated": 0,
+      "NsPerMessage": 2.9967099415338407,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "spsc-pair",
+      "Round": 2,
+      "Messages": 85895680,
+      "Seconds": 0.2600005,
+      "Allocated": 0,
+      "NsPerMessage": 3.0269333684767386,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "utf8-prefix",
+      "Round": 2,
+      "Messages": 9515520,
+      "Seconds": 0.2600043,
+      "Allocated": 0,
+      "NsPerMessage": 27.324234513720747,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "binary-prefix",
+      "Round": 2,
+      "Messages": 86589440,
+      "Seconds": 0.2600007,
+      "Allocated": 0,
+      "NsPerMessage": 3.002683699074621,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "fixed-merged",
+      "Round": 2,
+      "Messages": 27654400,
+      "Seconds": 0.2600004,
+      "Allocated": 0,
+      "NsPerMessage": 9.401773316361954,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "lines-merged",
+      "Round": 2,
+      "Messages": 20389376,
+      "Seconds": 0.260002,
+      "Allocated": 0,
+      "NsPerMessage": 12.751837035130452,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "prefix-split",
+      "Round": 2,
+      "Messages": 8410624,
+      "Seconds": 0.2600043,
+      "Allocated": 0,
+      "NsPerMessage": 30.913794267821274,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "prefix-merged",
+      "Round": 2,
+      "Messages": 27106304,
+      "Seconds": 0.2600008,
+      "Allocated": 0,
+      "NsPerMessage": 9.591894195534735,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "send-event",
+      "Round": 2,
+      "Messages": 54667264,
+      "Seconds": 0.2600006,
+      "Allocated": 0,
+      "NsPerMessage": 4.756056567967258,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "receive-1",
+      "Round": 2,
+      "Messages": 41955328,
+      "Seconds": 0.26,
+      "Allocated": 0,
+      "NsPerMessage": 6.197067509518695,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "receive-1",
+      "Round": 3,
+      "Messages": 42297088,
+      "Seconds": 0.2600015,
+      "Allocated": 0,
+      "NsPerMessage": 6.147030736489472,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "send-event",
+      "Round": 3,
+      "Messages": 54673152,
+      "Seconds": 0.2600006,
+      "Allocated": 0,
+      "NsPerMessage": 4.755544366639041,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "prefix-merged",
+      "Round": 3,
+      "Messages": 27213312,
+      "Seconds": 0.2600016,
+      "Allocated": 0,
+      "NsPerMessage": 9.554206411920754,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "prefix-split",
+      "Round": 3,
+      "Messages": 8253952,
+      "Seconds": 0.2600046,
+      "Allocated": 0,
+      "NsPerMessage": 31.50061933968116,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "lines-merged",
+      "Round": 3,
+      "Messages": 19547648,
+      "Seconds": 0.2600024,
+      "Allocated": 0,
+      "NsPerMessage": 13.300955695539434,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "fixed-merged",
+      "Round": 3,
+      "Messages": 26984448,
+      "Seconds": 0.260001,
+      "Allocated": 0,
+      "NsPerMessage": 9.635216551400273,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "binary-prefix",
+      "Round": 3,
+      "Messages": 85458944,
+      "Seconds": 0.2600007,
+      "Allocated": 0,
+      "NsPerMessage": 3.0424047832840055,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "utf8-prefix",
+      "Round": 3,
+      "Messages": 9427456,
+      "Seconds": 0.2600091,
+      "Allocated": 0,
+      "NsPerMessage": 27.57998552313583,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "spsc-pair",
+      "Round": 3,
+      "Messages": 85374464,
+      "Seconds": 0.2600005,
+      "Allocated": 0,
+      "NsPerMessage": 3.0454129703233046,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "spsc-pair",
+      "Round": 4,
+      "Messages": 86307584,
+      "Seconds": 0.2600003,
+      "Allocated": 0,
+      "NsPerMessage": 3.012484974669202,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "utf8-prefix",
+      "Round": 4,
+      "Messages": 8044288,
+      "Seconds": 0.2600053,
+      "Allocated": 0,
+      "NsPerMessage": 32.32172940600834,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "binary-prefix",
+      "Round": 4,
+      "Messages": 83874816,
+      "Seconds": 0.2600007,
+      "Allocated": 0,
+      "NsPerMessage": 3.099866114758451,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "fixed-merged",
+      "Round": 4,
+      "Messages": 26992384,
+      "Seconds": 0.260001,
+      "Allocated": 0,
+      "NsPerMessage": 9.632383712383461,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "lines-merged",
+      "Round": 4,
+      "Messages": 17200896,
+      "Seconds": 0.2600017,
+      "Allocated": 0,
+      "NsPerMessage": 15.115590490169815,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "prefix-split",
+      "Round": 4,
+      "Messages": 8229376,
+      "Seconds": 0.2600012,
+      "Allocated": 0,
+      "NsPerMessage": 31.594278837180365,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "prefix-merged",
+      "Round": 4,
+      "Messages": 26854400,
+      "Seconds": 0.2600002,
+      "Allocated": 0,
+      "NsPerMessage": 9.681847295042898,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "send-event",
+      "Round": 4,
+      "Messages": 54428416,
+      "Seconds": 0.260001,
+      "Allocated": 0,
+      "NsPerMessage": 4.776934901063444,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "receive-1",
+      "Round": 4,
+      "Messages": 42993920,
+      "Seconds": 0.2600006,
+      "Allocated": 0,
+      "NsPerMessage": 6.047380652892317,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "receive-1",
+      "Round": 5,
+      "Messages": 43243520,
+      "Seconds": 0.2600017,
+      "Allocated": 0,
+      "NsPerMessage": 6.012500832494672,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "send-event",
+      "Round": 5,
+      "Messages": 54539520,
+      "Seconds": 0.2600002,
+      "Allocated": 0,
+      "NsPerMessage": 4.767189003496914,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "prefix-merged",
+      "Round": 5,
+      "Messages": 26584320,
+      "Seconds": 0.2600003,
+      "Allocated": 0,
+      "NsPerMessage": 9.780212546343108,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "prefix-split",
+      "Round": 5,
+      "Messages": 8276224,
+      "Seconds": 0.2600025,
+      "Allocated": 0,
+      "NsPerMessage": 31.415594841318942,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "lines-merged",
+      "Round": 5,
+      "Messages": 19526144,
+      "Seconds": 0.2600002,
+      "Allocated": 0,
+      "NsPerMessage": 13.31549127159976,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "fixed-merged",
+      "Round": 5,
+      "Messages": 26469376,
+      "Seconds": 0.2600005,
+      "Allocated": 0,
+      "NsPerMessage": 9.822690946700067,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "binary-prefix",
+      "Round": 5,
+      "Messages": 84125952,
+      "Seconds": 0.2600005,
+      "Allocated": 0,
+      "NsPerMessage": 3.090609898833597,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "utf8-prefix",
+      "Round": 5,
+      "Messages": 9579008,
+      "Seconds": 0.2600018,
+      "Allocated": 0,
+      "NsPerMessage": 27.142873249505584,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "spsc-pair",
+      "Round": 5,
+      "Messages": 86224640,
+      "Seconds": 0.2600005,
+      "Allocated": 0,
+      "NsPerMessage": 3.0153851613645477,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "spsc-pair",
+      "Round": 6,
+      "Messages": 86259200,
+      "Seconds": 0.2600009,
+      "Allocated": 0,
+      "NsPerMessage": 3.014181675693723,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "utf8-prefix",
+      "Round": 6,
+      "Messages": 9520896,
+      "Seconds": 0.2600062,
+      "Allocated": 0,
+      "NsPerMessage": 27.309005370923074,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "binary-prefix",
+      "Round": 6,
+      "Messages": 85077760,
+      "Seconds": 0.2600004,
+      "Allocated": 0,
+      "NsPerMessage": 3.0560325048520323,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "fixed-merged",
+      "Round": 6,
+      "Messages": 27065600,
+      "Seconds": 0.2600021,
+      "Allocated": 0,
+      "NsPerMessage": 9.606367492314968,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "lines-merged",
+      "Round": 6,
+      "Messages": 19675648,
+      "Seconds": 0.2600022,
+      "Allocated": 0,
+      "NsPerMessage": 13.214416114783107,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "prefix-split",
+      "Round": 6,
+      "Messages": 8319744,
+      "Seconds": 0.2600072,
+      "Allocated": 0,
+      "NsPerMessage": 31.25182697929167,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "prefix-merged",
+      "Round": 6,
+      "Messages": 26922240,
+      "Seconds": 0.2600005,
+      "Allocated": 0,
+      "NsPerMessage": 9.657461637664623,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "send-event",
+      "Round": 6,
+      "Messages": 54577408,
+      "Seconds": 0.2600001,
+      "Allocated": 0,
+      "NsPerMessage": 4.763877756891643,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "receive-1",
+      "Round": 6,
+      "Messages": 42801408,
+      "Seconds": 0.2600014,
+      "Allocated": 0,
+      "NsPerMessage": 6.074599228137542,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "receive-1",
+      "Round": 7,
+      "Messages": 42889472,
+      "Seconds": 0.2600015,
+      "Allocated": 0,
+      "NsPerMessage": 6.062128720073774,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "send-event",
+      "Round": 7,
+      "Messages": 54430464,
+      "Seconds": 0.2600011,
+      "Allocated": 0,
+      "NsPerMessage": 4.7767570013733485,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "prefix-merged",
+      "Round": 7,
+      "Messages": 25945856,
+      "Seconds": 0.2600004,
+      "Allocated": 0,
+      "NsPerMessage": 10.020883489062763,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "prefix-split",
+      "Round": 7,
+      "Messages": 8301312,
+      "Seconds": 0.2600078,
+      "Allocated": 0,
+      "NsPerMessage": 31.321289935855923,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "lines-merged",
+      "Round": 7,
+      "Messages": 20010496,
+      "Seconds": 0.2600003,
+      "Allocated": 0,
+      "NsPerMessage": 12.993196170649645,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "fixed-merged",
+      "Round": 7,
+      "Messages": 27503872,
+      "Seconds": 0.2600015,
+      "Allocated": 0,
+      "NsPerMessage": 9.453268979727655,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "binary-prefix",
+      "Round": 7,
+      "Messages": 84361216,
+      "Seconds": 0.2600002,
+      "Allocated": 0,
+      "NsPerMessage": 3.081987343567926,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "utf8-prefix",
+      "Round": 7,
+      "Messages": 9451776,
+      "Seconds": 0.2600061,
+      "Allocated": 0,
+      "NsPerMessage": 27.508703126269605,
+      "BytesPerMessage": 0
+    },
+    {
+      "Name": "spsc-pair",
+      "Round": 7,
+      "Messages": 85981184,
+      "Seconds": 0.2600004,
+      "Allocated": 0,
+      "NsPerMessage": 3.0239220711359365,
+      "BytesPerMessage": 0
+    }
+  ]
+}

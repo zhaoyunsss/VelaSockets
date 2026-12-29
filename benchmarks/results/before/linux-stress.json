@@ -1,0 +1,54 @@
+{
+  "OS": "Ubuntu 24.04.4 LTS",
+  "Framework": ".NET 10.0.16",
+  "Address": "127.0.0.1",
+  "IdleStart": false,
+  "Backlog": null,
+  "AcceptConcurrency": 16,
+  "RequestedSeconds": 20,
+  "Cycles": 3,
+  "Results": [
+    {
+      "Cycle": 1,
+      "Clients": 1024,
+      "Elapsed": 20.1094558,
+      "ConnectSeconds": 0.1080996,
+      "Replies": 14035671,
+      "Sends": 28071342,
+      "Allocation": 44513888,
+      "LiveHeap": 8022232,
+      "WorkingSet": 86822912,
+      "Handles": 63,
+      "ServerCloses": 1024,
+      "AgentCloses": 1024
+    },
+    {
+      "Cycle": 2,
+      "Clients": 1024,
+      "Elapsed": 20.0646736,
+      "ConnectSeconds": 0.0637915,
+      "Replies": 14280790,
+      "Sends": 28561580,
+      "Allocation": 35805664,
+      "LiveHeap": 8026328,
+      "WorkingSet": 81948672,
+      "Handles": 82,
+      "ServerCloses": 2048,
+      "AgentCloses": 2048
+    },
+    {
+      "Cycle": 3,
+      "Clients": 1024,
+      "Elapsed": 20.0528855,
+      "ConnectSeconds": 0.051666,
+      "Replies": 14095460,
+      "Sends": 28190920,
+      "Allocation": 35450560,
+      "LiveHeap": 8299040,
+      "WorkingSet": 96215040,
+      "Handles": 84,
+      "ServerCloses": 3072,
+      "AgentCloses": 3072
+    }
+  ]
+}
