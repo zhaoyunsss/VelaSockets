@@ -1,9 +1,0 @@
-<Solution>
-  <Project Path="src/SpscSockets/SpscSockets.csproj" />
-  <Project Path="tests/SpscSockets.Tests/SpscSockets.Tests.csproj" />
-  <Project Path="tests/PortableTests/PortableTests.csproj" />
-  <Project Path="benchmarks/SpscSockets.Benchmarks/SpscSockets.Benchmarks.csproj" />
-  <Project Path="benchmarks/SpscSockets.LanBench/SpscSockets.LanBench.csproj" />
-  <Project Path="samples/QuickStart/QuickStart.csproj" />
-  <Project Path="samples/TwoMachines/TwoMachines.csproj" />
-</Solution>

@@ -4,7 +4,7 @@
 
 ## 运行环境
 
-同一份 SpscSockets 0.1.0-preview.2 源码，依赖 SpscBuffers 0.1.0。测试目标是确认打包后的应用能和另一台机器上独立构建的程序通信。运行日期为 2026 年 12 月 29 日。
+本次互通测试使用 0.1.0-preview.2 源码，当时的包名是 `SpscSockets`，依赖 SpscBuffers 0.1.0。测试目标是确认打包后的应用能和另一台机器上独立构建的程序通信。运行日期为 2026 年 12 月 29 日。
 
 | 环境 | 实际验证 |
 | --- | --- |
@@ -14,7 +14,7 @@
 
 三处均为 Release 构建。不同操作系统特有的测试有适用条件，例如 Linux 端口分流。通过总数包含不适用时提前返回的测试。Ubuntu 实体机安装了 [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/sdk-10.0.405-linux-x64-binaries-targz) 和随附运行时。[.NET 8 已结束支持](https://dotnet.microsoft.com/en-us/download/dotnet/8.0)，此次仅把[官方 Linux x64 运行时](https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-8.0.34-linux-x64-binaries-targz)解压到临时目录用于兼容性测试，测试完成后移除。两个下载文件在两端均按微软公布的 SHA-512 核对。
 
-离线 ZIP 的 SHA-256 为 `596bab84b95d6e9fc521d199958230d835a2f8a94c661ca99907c2e68571e11e`。其中 SpscSockets 包的 SHA-256 为 `2ff257b2c27ac6463e21c26abeed1e0cb93af149e565a83b847c892542b62b5e`。这些哈希用于核对本次实际传输和测试的文件，重新打包后的 ZIP 可能不同。
+离线 ZIP 的 SHA-256 为 `596bab84b95d6e9fc521d199958230d835a2f8a94c661ca99907c2e68571e11e`。其中通信库包的 SHA-256 为 `2ff257b2c27ac6463e21c26abeed1e0cb93af149e565a83b847c892542b62b5e`。这些哈希用于核对本次实际传输和测试的文件，重新打包后的 ZIP 可能不同。
 
 ## 直接连接两台机器
 
@@ -34,7 +34,7 @@ Windows 客户端使用空的包缓存，只从本地 ZIP 解出的源安装 NuG
 
 ## 复现
 
-上述互通和哈希记录对应 0.1.0-preview.2。0.1.0-preview.3 更新了项目和打包信息，未改动通信代码。新 ZIP 包含两个包及各自的许可。
+上述互通和哈希记录对应 0.1.0-preview.2。0.1.0-preview.3 更新了项目和打包信息。从 0.1.0-preview.4 开始，包名、程序集和命名空间统一使用 `VelaSockets`。新 ZIP 包含两个包及各自的许可。
 
 在已装对应 SDK、目标包和运行时的机器上，从源码根目录执行以下命令。每次离线检查都在 `artifacts` 下创建独立使用方项目和空缓存，检查文件哈希、许可、平台诊断、正常构建以及 TCP、Agent、UDP 和回环多播示例。
 
@@ -44,7 +44,7 @@ pwsh -File tests/VerifyPackage.ps1 -Framework net10.0
 pwsh -File tests/VerifyPackage.ps1 -Framework net8.0
 ```
 
-[离线检查脚本](../tests/VerifyPackage.ps1) 只使用本机回环。要重跑跨机步骤，在两台机器上分别按[入门说明](../README.md)运行 TwoMachines。要检查安装后的 NuGet 客户端，可以在独立控制台项目中复制 TwoMachines 的 Program.cs，引用生成的 SpscSockets 包并运行同样的 connect 命令。
+[离线检查脚本](../tests/VerifyPackage.ps1) 只使用本机回环。要重跑跨机步骤，在两台机器上分别按[入门说明](../README.md)运行 TwoMachines。要检查安装后的 NuGet 客户端，可以在独立控制台项目中复制 TwoMachines 的 Program.cs，引用生成的 VelaSockets 包并运行同样的 connect 命令。
 
 ## 尚未覆盖
 

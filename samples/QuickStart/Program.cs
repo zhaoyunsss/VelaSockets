@@ -1,4 +1,4 @@
-using SpscSockets;
+using VelaSockets;
 using System.Text;
 
 // Run with no arguments for a self-contained demo. All traffic stays on loopback.

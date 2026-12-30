@@ -4,7 +4,7 @@
 
 通过局域网直接交换数据，Windows 一侧使用 Wi-Fi。SSH 只用于部署和启动。客户端为 Microsoft Windows 10.0.26300 · .NET 10.0.16，服务端为 Ubuntu 24.04.4 LTS · .NET 10.0.16。
 
-每项 6 轮，共 126 组记录。原生组两端都用 System.Net.Sockets.Socket。单端组仅 Ubuntu 使用 SpscSockets。双端组 Windows 和 Ubuntu 都使用 SpscSockets。[原始 JSON](results/lan-wifi.json) · [测量方法与复现](README.md) · [生成脚本](LanReport.ps1)
+每项 6 轮，共 126 组记录。原生组两端都用 System.Net.Sockets.Socket。单端组仅 Ubuntu 使用 VelaSockets。双端组 Windows 和 Ubuntu 都使用 VelaSockets。[原始 JSON](results/lan-wifi.json) · [测量方法与复现](README.md) · [生成脚本](LanReport.ps1)
 
 ![两端用库相对原生的吞吐比与同轮波动](wifi.svg)
 
@@ -53,15 +53,15 @@ UDP 超时阈值为 300 ms。单次请求或回复在哪一段丢失无法仅由
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 4 MiB | TCP 上传 | Socket | 301.6 | 390.3 | 331.4 | 334.7 | 100.0% | 100.0% |
 | 4 MiB | TCP 上传 | ServerOnly | 311.7 | 453.8 | 355.4 | 354.7 | 107.2% | 106.0% |
-| 4 MiB | TCP 上传 | SpscSockets | 279.5 | 467.7 | 387.8 | 359.4 | 117.0% | 107.4% |
+| 4 MiB | TCP 上传 | VelaSockets | 279.5 | 467.7 | 387.8 | 359.4 | 117.0% | 107.4% |
 | 4 MiB | TCP 下载 | Socket | 366.9 | 620.0 | 536.3 | 507.9 | 100.0% | 100.0% |
 | 4 MiB | TCP 下载 | ServerOnly | 285.0 | 630.2 | 449.5 | 413.4 | 83.8% | 81.4% |
-| 4 MiB | TCP 下载 | SpscSockets | 344.1 | 569.7 | 494.8 | 462.2 | 92.3% | 91.0% |
+| 4 MiB | TCP 下载 | VelaSockets | 344.1 | 569.7 | 494.8 | 462.2 | 92.3% | 91.0% |
 | 8 MiB | TCP 上传 | Socket | 179.4 | 480.5 | 417.5 | 364.7 | 100.0% | 100.0% |
 | 8 MiB | TCP 上传 | ServerOnly | 235.2 | 441.0 | 360.1 | 348.9 | 86.3% | 95.7% |
-| 8 MiB | TCP 上传 | SpscSockets | 288.3 | 459.0 | 375.4 | 360.7 | 89.9% | 98.9% |
+| 8 MiB | TCP 上传 | VelaSockets | 288.3 | 459.0 | 375.4 | 360.7 | 89.9% | 98.9% |
 | 8 MiB | TCP 下载 | Socket | 140.4 | 476.4 | 399.5 | 283.9 | 100.0% | 100.0% |
 | 8 MiB | TCP 下载 | ServerOnly | 191.2 | 467.5 | 357.6 | 324.5 | 89.5% | 114.3% |
-| 8 MiB | TCP 下载 | SpscSockets | 166.9 | 537.6 | 327.9 | 310.9 | 82.1% | 109.5% |
+| 8 MiB | TCP 下载 | VelaSockets | 166.9 | 537.6 | 327.9 | 310.9 | 82.1% | 109.5% |
 
 复测中同一方向的中位数比和合计速率比可以落在 100% 两侧。无线链路下短时样本的变动足以影响结论，因此两种统计方式都不用于评判封装开销。

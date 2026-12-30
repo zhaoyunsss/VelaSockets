@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <Title>VelaSockets</Title>
+    <PackageProjectUrl>$(RepositoryUrl)</PackageProjectUrl>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <Description>Event-driven TCP and UDP components built on System.Net.Sockets with bounded SpscBuffers queues.</Description>
+    <PackageReadmeFile>PACKAGE.md</PackageReadmeFile>
+    <PackageTags>socket;tcp;udp;multicast;spsc</PackageTags>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="SpscBuffers" Version="[0.1.0]" />
+    <None Remove="PACKAGE.md" />
+    <None Include="PACKAGE.md" Pack="true" PackagePath="/" />
+    <None Include="../../LICENSE" Pack="true" PackagePath="/" />
+    <InternalsVisibleTo Include="VelaSockets.Tests" />
+    <InternalsVisibleTo Include="VelaSockets.Benchmarks" />
+  </ItemGroup>
+</Project>

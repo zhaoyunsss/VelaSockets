@@ -1,6 +1,6 @@
 using System.Net;
 using System.Text;
-using SpscSockets;
+using VelaSockets;
 
 // 两台机器各运行一次。只使用指定的网卡地址和对端，测试通过后自动退出。
 const int Devices = 8, Messages = 128;

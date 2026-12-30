@@ -1,10 +1,12 @@
 # 如何衡量封装开销
 
-[同机与应用层结果](RESULTS.md) · [Windows 数据](results/windows-net10.json) · [Ubuntu 实体机数据](results/linux-net10.json) · [每项修改的前后对照](COMPARISON.md) · [离线包与双机验收](INTEROP.md) · [两机 Wi-Fi 记录](WIFI.md) · [基准程序](SpscSockets.Benchmarks/Program.cs)
+[同机与应用层结果](RESULTS.md) · [Windows 数据](results/windows-net10.json) · [Ubuntu 实体机数据](results/linux-net10.json) · [每项修改的前后对照](COMPARISON.md) · [离线包与双机验收](INTEROP.md) · [两机 Wi-Fi 记录](WIFI.md) · [基准程序](VelaSockets.Benchmarks/Program.cs)
 
 按问题选择测试。想知道分帧、编码或事件分发本身花多少时间，看应用层单项计时。想知道封装后还剩多少吞吐，看同机原生对照。想验证两台机器是否收到同样的数据，看跨机记录。各测试在 Release 下运行。
 
 ## 本次结果怎么看
+
+从 0.1.0-preview.4 起，测试程序把库这一组标为 `VelaSockets`。旧版原始 JSON 保留采集时的 `SpscSockets` 标签。[读取脚本](Read-BenchmarkRun.ps1) 在内存中统一两个名称，报告中的数据仍对应各自的实测版本。
 
 0.1.0-preview.2 的 21 项主测试中，以同一台机器的原生 Socket 为 100%，Windows 的吞吐比中位数为 98.9%，Ubuntu 为 98.7%。每操作 CPU 时间比的中位数为 101.4% 和 101.1%。不同场景权重相同，不能由此推断某个实际应用固定损失 1%。
 
@@ -16,11 +18,11 @@
 ## 1. 应用层单项计时
 
 ```sh
-dotnet build benchmarks/SpscSockets.Benchmarks -c Release -f net10.0
-dotnet benchmarks/SpscSockets.Benchmarks/bin/Release/net10.0/SpscSockets.Benchmarks.dll --managed --rounds=7 --warmup=600 --ms=260 --out=artifacts/benchmarks/managed.json
+dotnet build benchmarks/VelaSockets.Benchmarks -c Release -f net10.0
+dotnet benchmarks/VelaSockets.Benchmarks/bin/Release/net10.0/VelaSockets.Benchmarks.dll --managed --rounds=7 --warmup=600 --ms=260 --out=artifacts/benchmarks/managed.json
 ```
 
-[ManagedWorkload](SpscSockets.Benchmarks/ManagedWorkload.cs) 使用正式代码。准备阶段创建没有绑定的套接字，仅用于提供事件的连接上下文。计时区间内不调用 Bind、Connect、Send 或 Receive。每批 256 条，先预热各项，再逐轮反向排列，核对接收内容相关的累加值。按实际消息数计算纳秒数和 `GC.GetAllocatedBytesForCurrentThread()` 的增量。
+[ManagedWorkload](VelaSockets.Benchmarks/ManagedWorkload.cs) 使用正式代码。准备阶段创建没有绑定的套接字，仅用于提供事件的连接上下文。计时区间内不调用 Bind、Connect、Send 或 Receive。每批 256 条，先预热各项，再逐轮反向排列，核对接收内容相关的累加值。按实际消息数计算纳秒数和 `GC.GetAllocatedBytesForCurrentThread()` 的增量。
 
 - 事件分发包含一个短回调。接收事件读取有效长度和首字节，发送事件读取正文字节数。另外三组对照加入第二个接收订阅者，分别读取连接 ID、远端地址快照或 UTF-8 字符串。订阅和取消订阅放在计时区间外。业务处理和网络耗时另计。
 - 拆帧测量使用连续输入与每次送入 23 B 两种条件，均计入把样本数据复制到读缓冲区的成本。每个长度帧线上正好 64 B，23 B 输入会在不同的帧头和正文位置断开。
@@ -32,10 +34,10 @@ dotnet benchmarks/SpscSockets.Benchmarks/bin/Release/net10.0/SpscSockets.Benchma
 每台机器独立运行下面的命令。建议暂停其他构建、下载和压测，使用不同的 `--out` 文件保留多次运行的记录。使用相同的原生驱动，改变被测的发送端或接收端。服务在测试进程内运行，没有经过物理网卡。新建连接、启动、预热、关闭不计入速率。
 
 ```sh
-dotnet benchmarks/SpscSockets.Benchmarks/bin/Release/net10.0/SpscSockets.Benchmarks.dll --control --match-send --rounds=12 --warmup=800 --ms=2200 --min-ratio=0.90 --out=artifacts/benchmarks/local.json
+dotnet benchmarks/VelaSockets.Benchmarks/bin/Release/net10.0/VelaSockets.Benchmarks.dll --control --match-send --rounds=12 --warmup=800 --ms=2200 --min-ratio=0.90 --out=artifacts/benchmarks/local.json
 ```
 
-- `--control` 每轮运行三次。Socket 和 SocketRepeat **执行同一份原生代码**，SpscSockets 执行库。每六轮覆盖全部六种先后顺序，三组各在每个位置出现两次。当前版本跑两次这样的循环，合计 12 轮。每个场景用 24 次原生样本合并计算基线，与 12 次库样本比较。省略时每轮只运行一次原生和一次库，奇偶轮交换顺序。
+- `--control` 每轮运行三次。Socket 和 SocketRepeat **执行同一份原生代码**，VelaSockets 执行库。每六轮覆盖全部六种先后顺序，三组各在每个位置出现两次。当前版本跑两次这样的循环，合计 12 轮。每个场景用 24 次原生样本合并计算基线，与 12 次库样本比较。省略时每轮只运行一次原生和一次库，奇偶轮交换顺序。
 - `--match-send` 让原生回显也尝试直接非阻塞写入，写不完转异步，UDP 复用目标地址。原生文本回显按已知帧长处理。原生持续发送和 8 路群发使用同步写入循环，确保写完。库可以在发送积压时合并多条 TCP 消息。各路径没有刻意补齐事件通知、队列或限额的额外成本。
 - `--address=127.0.0.1` 是默认回环地址，也可用 `127.0.0.2` 或 `::1`。跨机请使用下文的 LanBench。
 - `--read-size=16384` 调整两边的 TCP 读取块。原生连续接收默认不传取消令牌，加 `--native-cancel` 可对照观察令牌成本。所有 TCP 场景启用 NoDelay。
@@ -79,10 +81,10 @@ dotnet benchmarks/SpscSockets.Benchmarks/bin/Release/net10.0/SpscSockets.Benchma
 ## 3. 多连接与重启
 
 ```sh
-dotnet benchmarks/SpscSockets.Benchmarks/bin/Release/net10.0/SpscSockets.Benchmarks.dll --stress --clients=1024 --seconds=20 --cycles=3 --out=artifacts/benchmarks/stress.json
+dotnet benchmarks/VelaSockets.Benchmarks/bin/Release/net10.0/VelaSockets.Benchmarks.dll --stress --clients=1024 --seconds=20 --cycles=3 --out=artifacts/benchmarks/stress.json
 ```
 
-[TcpAgent 与 TcpServer 压力测试](SpscSockets.Benchmarks/Stress.cs)使用长度前缀，每条连接只有一个 128 字节请求在途。每次回显都逐字节比对该设备的序号和正文，然后再发下一次。每轮都让所有连接完成最后一次往返，停止两端，复用相同的组件再次启动。检查每个连接恰好关闭一次、成功发送次数等于往返次数的两倍、连接数和积压归零。Windows 与 Linux 的原始记录另含进程句柄数、工作集和强制回收后的托管堆估计值。工作集会包含运行时缓存，不能单凭其增长断定内存泄漏。
+[TcpAgent 与 TcpServer 压力测试](VelaSockets.Benchmarks/Stress.cs)使用长度前缀，每条连接只有一个 128 字节请求在途。每次回显都逐字节比对该设备的序号和正文，然后再发下一次。每轮都让所有连接完成最后一次往返，停止两端，复用相同的组件再次启动。检查每个连接恰好关闭一次、成功发送次数等于往返次数的两倍、连接数和积压归零。Windows 与 Linux 的原始记录另含进程句柄数、工作集和强制回收后的托管堆估计值。工作集会包含运行时缓存，不能单凭其增长断定内存泄漏。
 
 默认在每条连接就绪时立即发出第一条消息。`--idle-start` 等所有连接都建立后再发送，`--trace-start` 每秒打印连接数、往返数和线程池积压。`--accepts=16` 控制同时等待接入的数量，`--backlog` 控制内核待接入队列。这两项用途不同。Linux 同一进程同时运行两端，1,024 个连接需要超过 2,048 个描述符。检查 `ulimit -Sn` 是否足够，本次仅在测试进程的子 Shell 中设为 4,096。
 
@@ -90,11 +92,11 @@ dotnet benchmarks/SpscSockets.Benchmarks/bin/Release/net10.0/SpscSockets.Benchma
 
 ## 4. 两机局域网互通
 
-日常检查可直接运行[双机示例](../samples/TwoMachines/Program.cs)，命令见[根目录快速入门](../README.md)。需要与原生对照时运行 [LanBench](SpscSockets.LanBench/Program.cs)。两台机器分别运行下列一条命令。先把两端地址替换成实际网卡的 IPv4 单播地址。服务端打印 READY 和临时控制端口，客户端命令末尾用实际端口替换 45678。
+日常检查可直接运行[双机示例](../samples/TwoMachines/Program.cs)，命令见[根目录快速入门](../README.md)。需要与原生对照时运行 [LanBench](VelaSockets.LanBench/Program.cs)。两台机器分别运行下列一条命令。先把两端地址替换成实际网卡的 IPv4 单播地址。服务端打印 READY 和临时控制端口，客户端命令末尾用实际端口替换 45678。
 
 ```sh
-dotnet run --project benchmarks/SpscSockets.LanBench -f net10.0 -c Release -- --server --bind=192.168.1.20 --peer=192.168.1.21 --rounds=6 --ms=1800 --warmup=420 --mib=4
-dotnet run --project benchmarks/SpscSockets.LanBench -f net10.0 -c Release -- --client --host=192.168.1.20 --port=45678 --out=artifacts/benchmarks/lan-wifi.json
+dotnet run --project benchmarks/VelaSockets.LanBench -f net10.0 -c Release -- --server --bind=192.168.1.20 --peer=192.168.1.21 --rounds=6 --ms=1800 --warmup=420 --mib=4
+dotnet run --project benchmarks/VelaSockets.LanBench -f net10.0 -c Release -- --client --host=192.168.1.20 --port=45678 --out=artifacts/benchmarks/lan-wifi.json
 ```
 
 服务端在指定地址等候一台指定客户端，90 秒未连入就退出。各场景使用单独的临时数据端口，控制通道交换计划、端口和各阶段完成信号。只在受信任网络运行。IP 检查不提供认证或加密。SSH 用于部署和启动，计时流量直接在两台机器之间传输。

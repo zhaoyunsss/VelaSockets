@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 1055" width="1260" height="1055" role="img" aria-labelledby="title desc">
-<title id="title">SpscSockets 与原生 Socket 的回环吞吐比</title>
+<title id="title">VelaSockets 与原生 Socket 的回环吞吐比</title>
 <desc id="desc">点表示各自多轮吞吐量中位数之比，横线表示同轮配对吞吐比从最小到最大。深色竖线为原生 Socket 的 100%。</desc>
 <style>text {font-family:'Segoe UI','Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#142d3e;font-size:17px;font-variant-numeric:tabular-nums} .small{font-size:15px;fill:#506779}.bold{font-weight:650}.right{text-anchor:end}.center{text-anchor:middle}</style>
 <rect width="1260" height="1055" fill="#ffffff"/>
-<text x="36" y="48" class="bold" style="font-size:29px">SpscSockets  /  原生 Socket</text>
+<text x="36" y="48" class="bold" style="font-size:29px">VelaSockets  /  原生 Socket</text>
 <text x="36" y="81" class="small">同机吞吐量　·　.NET 10　·　原生基准为 100%　·　数值越高越好</text>
 <line x1="36" x2="1224" y1="100" y2="100" stroke="#ccdae2"/>
 <text x="36" y="138" class="bold">测试场景</text>

@@ -19,7 +19,7 @@ $svg.Add(@"
 <desc id="description">相对两端都使用原生 Socket，蓝色为只在服务端使用库，绿色为两端都使用库，横线为两端都使用库的配对比例范围。</desc>
 <style>text{font-family:'Segoe UI','Microsoft YaHei','Noto Sans CJK SC',sans-serif;font-size:17px;fill:#173547;font-variant-numeric:tabular-nums}.subtitle{font-size:15px;fill:#536d7d}.value{font-weight:650;text-anchor:end}.center{text-anchor:middle}.one{fill:#27589d}.both{fill:#00765e}</style>
 <rect width="1120" height="$height" rx="10" fill="#fff"/>
-<text x="32" y="46" style="font-weight:700;font-size:28px">SpscSockets  /  Wi-Fi 两机吞吐实测</text>
+<text x="32" y="46" style="font-weight:700;font-size:28px">VelaSockets  /  Wi-Fi 两机吞吐实测</text>
 <text x="32" y="79" class="subtitle">Windows ↔ Ubuntu　·　相对两端原生 Socket 的速率　·　越高越好</text>
 <line x1="32" x2="1088" y1="100" y2="100" stroke="#cddce3"/>
 <text x="32" y="144" style="font-weight:650">场景</text>

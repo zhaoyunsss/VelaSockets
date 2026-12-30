@@ -131,7 +131,7 @@ Linux 上 [IP_MULTICAST_ALL](https://www.man7.org/linux/man-pages/man2/ip_multic
 
 ## 7. 三个平台各自要过哪些关
 
-**预览版已有的证据**来自[真实套接字测试](tests/SpscSockets.Tests)、[压力测试](benchmarks/README.md)和[两机互通](benchmarks/WIFI.md)。其余场景继续作为后续版本的验收条件。
+**预览版已有的证据**来自[真实套接字测试](tests/VelaSockets.Tests)、[压力测试](benchmarks/README.md)和[两机互通](benchmarks/WIFI.md)。其余场景继续作为后续版本的验收条件。
 
 | 环境 | 已检查 | 限制 |
 | --- | --- | --- |
@@ -142,7 +142,7 @@ Linux 上 [IP_MULTICAST_ALL](https://www.man7.org/linux/man-pages/man2/ip_multic
 
 **Linux 地址复用的特殊情况。** [.NET 的 Unix PAL](https://github.com/dotnet/runtime/blob/v10.0.16/src/native/libs/System.Native/pal_networking.c#L2408-L2449) 会一起设置 `SO_REUSEADDR` 和 `SO_REUSEPORT`。Linux 预览版通过 [SetRawSocketOption](https://learn.microsoft.com/en-us/dotnet/api/system.net.sockets.socket.setrawsocketoption?view=net-10.0) 分开设置并回读这两个选项。运行时还会在 [TCP 绑定前启用 SO_REUSEADDR](https://github.com/dotnet/runtime/blob/v10.0.16/src/native/libs/System.Native/pal_networking.c#L1767-L1779)。仅 Bind 尚未 Listen 的 TCP 端点在 Linux 可能不构成排他占用。冲突测试使用真实监听端，按操作系统实际结果报告错误。参见 [Linux socket(7)](https://man7.org/linux/man-pages/man7/socket.7.html)。
 
-**Linux 多播隔离。** [IP_MULTICAST_ALL](https://www.man7.org/linux/man-pages/man2/IP_MULTICAST_ALL.2const.html) 的默认策略可能让未入组的套接字收到其他接收端订阅的多播。[IPv6 存在对应选项](https://lkml.iu.edu/hypermail/linux/kernel/1809.1/00593.html)。本机复现时，一个共享端口的 `UdpServer` 和一个禁用目的地址信息的 `UdpNode` 都收到了他组报文。现在在 Linux 接收端绑定前关闭对应地址族的全局投递，双栈分别设置两个选项。[回归用例](tests/SpscSockets.Tests/PlatformTests.cs)校验同端口的入组端能收，未入组端只收到后续单播。内核无法设置时保留 `SocketException` 并在其 `Data["SocketOption"]` 记录失败项。
+**Linux 多播隔离。** [IP_MULTICAST_ALL](https://www.man7.org/linux/man-pages/man2/IP_MULTICAST_ALL.2const.html) 的默认策略可能让未入组的套接字收到其他接收端订阅的多播。[IPv6 存在对应选项](https://lkml.iu.edu/hypermail/linux/kernel/1809.1/00593.html)。本机复现时，一个共享端口的 `UdpServer` 和一个禁用目的地址信息的 `UdpNode` 都收到了他组报文。现在在 Linux 接收端绑定前关闭对应地址族的全局投递，双栈分别设置两个选项。[回归用例](tests/VelaSockets.Tests/PlatformTests.cs)校验同端口的入组端能收，未入组端只收到后续单播。内核无法设置时保留 `SocketException` 并在其 `Data["SocketOption"]` 记录失败项。
 
 **后续验收**需要补齐 macOS 并继续检验平台差异。每次记录系统构建号、运行时版本、架构、协议、地址族、绑定地址、网卡、是否复用、事件先后与原生错误码。涉及多播、广播和断网时，回环之外还需真实局域网。
 

@@ -32,7 +32,7 @@ function Add-Comparison([string]$Name, [string]$Title, [string[]]$Cases, [int]$W
     $os = $null
     foreach ($tag in 'a1','b1','b2','a2') {
         $file = "$Name-$tag.json"
-        $d = Get-Content -LiteralPath (Join-Path $Results $file) -Raw | ConvertFrom-Json
+        $d = & "$PSScriptRoot/Read-BenchmarkRun.ps1" (Join-Path $Results $file)
         $e = $d.environment
         $time = [DateTimeOffset]$e.Utc
         if ($null -eq $os) { $os = $e.OS }
@@ -48,7 +48,7 @@ function Add-Comparison([string]$Name, [string]$Title, [string[]]$Cases, [int]$W
             if ($rows.Count -ne 8) { throw "Missing data for $case in $file" }
             for ($i = 0; $i -lt 8; $i++) {
                 $r = $rows[$i]
-                $expected = if ($i % 4 -in 0,3) { 'Socket' } else { 'SpscSockets' }
+                $expected = if ($i % 4 -in 0,3) { 'Socket' } else { 'VelaSockets' }
                 if ($r.Engine -ne $expected -or $r.Round -ne 1 + [Math]::Floor($i / 2) -or
                     $r.Operations -le 0 -or $r.Bytes -ne 64L * $r.Operations -or $r.Seconds -le 0 -or
                     $r.CpuSeconds -le 0 -or $r.Allocated -lt 0 -or
@@ -71,7 +71,7 @@ function Add-Comparison([string]$Name, [string]$Title, [string[]]$Cases, [int]$W
         $pair = foreach ($arm in 'a','b') {
             $rows = @($groups[$arm] | Where-Object Case -eq $case)
             $raw = @($rows | Where-Object Engine -eq Socket)
-            $lib = @($rows | Where-Object Engine -eq SpscSockets)
+            $lib = @($rows | Where-Object Engine -eq VelaSockets)
             $n = Get-Median $raw.MiBs
             $l = Get-Median $lib.MiBs
             $cpu = Get-Median $lib.CpuNsPerOp

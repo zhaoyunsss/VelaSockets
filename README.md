@@ -4,7 +4,7 @@
 
 用 C# 原生 `System.Net.Sockets` 写的 TCP / UDP 通信库。用 `OnReceive` 订阅消息，用 `msg.Reply(...)` 原路回复。支持单播、广播、多播、TCP 分帧、系统保活和端口复用。
 
-项目名为 **VelaSockets**，NuGet 包名和 C# 命名空间均为 `SpscSockets`。面向 .NET 8 和 .NET 10，采用 HP-Socket 风格的组件和事件，发送队列使用 [SpscBuffers](https://github.com/zhaoyunsss/SpscBuffers)。
+面向 .NET 8 和 .NET 10，采用 HP-Socket 风格的组件和事件，发送队列使用 [SpscBuffers](https://github.com/zhaoyunsss/SpscBuffers)。NuGet 包名和 C# 命名空间均为 `VelaSockets`。
 
 [入门程序](samples/QuickStart/Program.cs) · [两机互通](samples/TwoMachines/Program.cs) · [安装与双机验收](benchmarks/INTEROP.md) · [完整功能与默认值](DESIGN.md) · [应用层与原生对照](benchmarks/RESULTS.md) · [Wi-Fi 互通记录](benchmarks/WIFI.md) · [跨平台问题清单](SOCKET-ISSUES.md)
 
@@ -34,7 +34,7 @@ dotnet run --project samples/TwoMachines -c Release -f net10.0 -- connect 192.16
 ## 最小 TCP 回显服务
 
 ```csharp
-using SpscSockets;
+using VelaSockets;
 
 using var server = new TcpServer(9000);
 server.OnReceive += msg => msg.Reply(msg.Data);
@@ -65,14 +65,14 @@ Console.ReadLine();
 | 固定 UDP 目标 | `UdpClient` | `Connect()` | `Send(data)` |
 | 固定多播组或广播地址 | `UdpCast` | `Connect()` | `Send(data)` |
 
-同一文件也使用 `System.Net.Sockets` 时，可用 `new SpscSockets.TcpClient(...)` 或 `new SpscSockets.UdpClient(...)` 消除同名类型歧义。
+同一文件也使用 `System.Net.Sockets` 时，可用 `new VelaSockets.TcpClient(...)` 或 `new VelaSockets.UdpClient(...)` 消除同名类型歧义。
 
 ### UDP 单播、广播与多播
 
 下面的局域网示例会实际发送数据。先把示例中的目标 IP、端口和组地址换成自己的设备参数。
 
 ```csharp
-using SpscSockets;
+using VelaSockets;
 
 await using var node = new UdpNode(9000);
 node.OnReceive += msg => Console.WriteLine($"{msg.Remote} → {msg.Destination}  {msg.Text}");
@@ -93,7 +93,7 @@ node.LeaveGroup("239.10.20.30");
 ### 主动连接多台设备
 
 ```csharp
-using SpscSockets;
+using VelaSockets;
 
 await using var agent = new TcpAgent { Framing = TcpFraming.Lines, KeepAlive = true };
 agent.OnConnect += e => agent.Send(e.ConnectionId, "查询");
@@ -159,12 +159,14 @@ server.Timeouts.ReceiveIdle = TimeSpan.FromMinutes(10);
 
 ## 引用与验证
 
-仓库内可直接引用 `src/SpscSockets/SpscSockets.csproj`。项目在 [third_party/SpscBuffers](third_party/SpscBuffers/README.md) 保留了原始 SpscBuffers 0.1.0 包和许可，NuGet 配置把这个包指向本地源。跨仓库引用时请将该目录添加到使用方的 NuGet 源，或把生成的两个包放在同一个本地源中。
+**从 preview.3 或更早版本升级**时，请移除旧的 `SpscSockets` 包或项目引用，改用下面的 `VelaSockets` 引用。把代码中的 `using SpscSockets;` 改为 `using VelaSockets;`，同步更新完整类型名并重新编译。七个组件的类名、方法和事件保持不变。
+
+仓库内可直接引用 `src/VelaSockets/VelaSockets.csproj`。项目在 [third_party/SpscBuffers](third_party/SpscBuffers/README.md) 保留了原始 SpscBuffers 0.1.0 包和许可，NuGet 配置把这个包指向本地源。跨仓库引用时请将该目录添加到使用方的 NuGet 源，或把生成的两个包放在同一个本地源中。
 
 在仓库根目录执行 `pwsh -File Pack.ps1` 会把两个 NuGet 包、各自的许可和 SHA-256 校验文件放入 `artifacts/packages`，并生成可离线转移的 ZIP。解压后可在自己的项目目录执行下面的命令，把路径换成解压目录。要让后续环境也能还原，请在使用方的 NuGet.Config 保留该本地源。
 
 ```sh
-dotnet add package SpscSockets --version 0.1.0-preview.3 --source "C:\packages\SpscSockets"
+dotnet add package VelaSockets --version 0.1.0-preview.4 --source "C:\packages\VelaSockets"
 ```
 
 打包后运行 `pwsh -File tests/VerifyPackage.ps1` 可使用空缓存安装并运行入门示例。默认验证 .NET 10。机器也装有 .NET 8 目标包和运行时的情况下，可再加 `-Framework net8.0`。该检查使用本地 ZIP，并验证未受平台保护的 `ReusePort` 调用触发 CA1416。
@@ -173,9 +175,9 @@ dotnet add package SpscSockets --version 0.1.0-preview.3 --source "C:\packages\S
 
 ```sh
 dotnet build -c Release
-dotnet test tests/SpscSockets.Tests -c Release -f net10.0
-dotnet run --project benchmarks/SpscSockets.Benchmarks -c Release -f net10.0 -- --managed
-dotnet run --project benchmarks/SpscSockets.Benchmarks -c Release -f net10.0 -- --control --match-send --rounds=6
+dotnet test tests/VelaSockets.Tests -c Release -f net10.0
+dotnet run --project benchmarks/VelaSockets.Benchmarks -c Release -f net10.0 -- --managed
+dotnet run --project benchmarks/VelaSockets.Benchmarks -c Release -f net10.0 -- --control --match-send --rounds=6
 ```
 
 第一项性能测试只计应用层操作时间和分配。第二项在同机用相同的客户端驱动库和两份原生实现，交替测量吞吐、CPU、延迟与分配量。详情见[测试方法](benchmarks/README.md)。跨机器 Wi-Fi 往返主要用来判断互通性。

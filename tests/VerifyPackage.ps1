@@ -11,13 +11,13 @@ Push-Location $root
 try {
     [xml]$props = Get-Content -LiteralPath 'Directory.Build.props' -Raw
     $version = $props.Project.PropertyGroup.Version
-    $archive = "artifacts/SpscSockets-$version-local.zip"
+    $archive = "artifacts/VelaSockets-$version-local.zip"
     if (!(Test-Path -LiteralPath $archive)) { throw 'Run pwsh -File Pack.ps1 first.' }
 
     $dir = (New-Item -ItemType Directory -Path "artifacts/consumer-$([Guid]::NewGuid().ToString('N'))").FullName
     $feed = Join-Path $dir 'feed'
     Expand-Archive -LiteralPath $archive -DestinationPath $feed
-    $expected = @("SpscSockets.$version.nupkg", 'SpscBuffers.0.1.0.nupkg', 'SpscSockets.LICENSE', 'SpscBuffers.LICENSE')
+    $expected = @("VelaSockets.$version.nupkg", 'SpscBuffers.0.1.0.nupkg', 'VelaSockets.LICENSE', 'SpscBuffers.LICENSE')
     foreach ($line in Get-Content -LiteralPath (Join-Path $feed 'SHA256SUMS')) {
         if ($line -notmatch '^([a-f0-9]{64})  ([a-zA-Z0-9_.-]+)$') { throw 'Malformed SHA256SUMS' }
         $file = $Matches[2]
@@ -28,7 +28,7 @@ try {
     }
     if ($expected.Count -ne 0) { throw "Missing checksums for $expected" }
 
-    $licenses = @{ SpscSockets = 'LICENSE'; SpscBuffers = 'third_party/SpscBuffers/LICENSE' }
+    $licenses = @{ VelaSockets = 'LICENSE'; SpscBuffers = 'third_party/SpscBuffers/LICENSE' }
     foreach ($name in $licenses.Keys) {
         $original = (Get-FileHash -LiteralPath $licenses[$name]).Hash
         if ((Get-FileHash -LiteralPath (Join-Path $feed "$name.LICENSE")).Hash -ne $original) {
@@ -36,8 +36,15 @@ try {
         }
     }
     $unpacked = Join-Path $dir 'library'
-    [IO.Compression.ZipFile]::ExtractToDirectory((Join-Path $feed "SpscSockets.$version.nupkg"), $unpacked)
-    [xml]$spec = Get-Content -LiteralPath (Join-Path $unpacked 'SpscSockets.nuspec') -Raw
+    [IO.Compression.ZipFile]::ExtractToDirectory((Join-Path $feed "VelaSockets.$version.nupkg"), $unpacked)
+    [xml]$spec = Get-Content -LiteralPath (Join-Path $unpacked 'VelaSockets.nuspec') -Raw
+    if ($spec.package.metadata.id -cne 'VelaSockets' -or $spec.package.metadata.version -cne $version) {
+        throw 'The NuGet package identity does not match VelaSockets and its project version.'
+    }
+    $dll = Join-Path $unpacked "lib/$Framework/VelaSockets.dll"
+    if ([Reflection.AssemblyName]::GetAssemblyName($dll).Name -cne 'VelaSockets') {
+        throw "Unexpected $Framework assembly name."
+    }
     $license = $spec.package.metadata.license
     if ($license.type -cne 'file' -or $license.InnerText -cne 'LICENSE' -or
         (Get-FileHash -LiteralPath (Join-Path $unpacked 'LICENSE')).Hash -ne (Get-FileHash -LiteralPath 'LICENSE').Hash) {
@@ -59,7 +66,7 @@ try {
     <WarningsAsErrors>CA1416</WarningsAsErrors>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="SpscSockets" Version="[$version]" />
+    <PackageReference Include="VelaSockets" Version="[$version]" />
   </ItemGroup>
 </Project>
 "@ | Set-Content -LiteralPath $project -Encoding utf8
@@ -73,7 +80,7 @@ try {
 </configuration>
 '@ | Set-Content -LiteralPath $config -Encoding utf8
     @'
-using SpscSockets;
+using VelaSockets;
 internal static class CompileGuard
 {
     public static void Configure(UdpNode node)
@@ -97,8 +104,8 @@ internal static class CompileGuard
     dotnet build $project --no-restore -c Release -f $Framework -m:1
     if ($LASTEXITCODE -ne 0) { throw 'Guarded consumer build failed.' }
     $bin = Join-Path $dir "bin/Release/$Framework"
-    foreach ($package in 'spscsockets','spscbuffers') {
-        $pkg = if ($package -eq 'spscsockets') { "SpscSockets.$version.nupkg" } else { 'SpscBuffers.0.1.0.nupkg' }
+    foreach ($package in 'velasockets','spscbuffers') {
+        $pkg = if ($package -eq 'velasockets') { "VelaSockets.$version.nupkg" } else { 'SpscBuffers.0.1.0.nupkg' }
         $installed = @(Get-ChildItem -LiteralPath (Join-Path $dir "cache/$package") -File -Filter '*.nupkg' -Recurse)
         if ($installed.Count -ne 1 -or (Get-FileHash -LiteralPath $installed[0].FullName).Hash -ne
             (Get-FileHash -LiteralPath (Join-Path $feed $pkg)).Hash) { throw "Unexpected cached $package package." }

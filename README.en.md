@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · **English** · [MITNC-1.0](LICENSE)
 
-VelaSockets is an event-driven TCP and UDP library built on `System.Net.Sockets` for .NET 8 and .NET 10. Subscribe to `OnReceive` and call `msg.Reply(...)` to send a response back to the sender. The package ID and C# namespace are both `SpscSockets`.
+VelaSockets is an event-driven TCP and UDP library built on `System.Net.Sockets` for .NET 8 and .NET 10. Subscribe to `OnReceive` and call `msg.Reply(...)` to send a response back to the sender. The package ID and C# namespace are both `VelaSockets`.
 
 ## Try it locally
 
@@ -19,7 +19,7 @@ dotnet run --project samples/QuickStart -c Release -f net10.0
 Run this server in one console application.
 
 ```csharp
-using SpscSockets;
+using VelaSockets;
 
 await using var server = new TcpServer("127.0.0.1", 9000) { Framing = TcpFraming.LengthPrefix };
 server.OnReceive += msg => msg.Reply(msg.Data);
@@ -31,7 +31,7 @@ Console.ReadLine();
 Run the client in another console and press Enter after the reply arrives.
 
 ```csharp
-using SpscSockets;
+using VelaSockets;
 
 await using var client = new TcpClient("127.0.0.1", 9000) { Framing = TcpFraming.LengthPrefix };
 client.OnReceive += msg => Console.WriteLine(msg.Text);
@@ -67,10 +67,12 @@ See the [complete examples](samples/QuickStart/Program.cs) and [two-machine test
 
 ## Build, test, and package
 
-Reference [SpscSockets.csproj](src/SpscSockets/SpscSockets.csproj) directly or build a local NuGet feed. The [pinned SpscBuffers dependency](third_party/SpscBuffers/README.md) ships with the repository. When referencing the project from another repository, add `third_party/SpscBuffers` to that project's package sources.
+**Upgrading from preview.3 or earlier?** Replace the old `SpscSockets` package or project reference with `VelaSockets`. Update imports to `using VelaSockets;`, change fully qualified type names, and rebuild. All seven components keep their class names, methods, and events.
+
+Reference [VelaSockets.csproj](src/VelaSockets/VelaSockets.csproj) directly or build a local NuGet feed. The [pinned SpscBuffers dependency](third_party/SpscBuffers/README.md) ships with the repository. When referencing the project from another repository, add `third_party/SpscBuffers` to that project's package sources.
 
 ```sh
-dotnet test tests/SpscSockets.Tests -c Release -f net10.0
+dotnet test tests/VelaSockets.Tests -c Release -f net10.0
 pwsh -File Pack.ps1
 pwsh -File tests/VerifyPackage.ps1 -Framework net10.0
 ```

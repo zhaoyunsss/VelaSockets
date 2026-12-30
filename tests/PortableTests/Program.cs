@@ -6,7 +6,7 @@ using Xunit.Sdk;
 Console.WriteLine($"{RuntimeInformation.OSDescription}, {RuntimeInformation.FrameworkDescription}, {RuntimeInformation.ProcessArchitecture}");
 var listener = new Listener();
 using var framework = new XunitTestFramework(listener);
-using var executor = framework.GetExecutor(typeof(SpscSockets.Tests.ApiTests).Assembly.GetName());
+using var executor = framework.GetExecutor(typeof(VelaSockets.Tests.ApiTests).Assembly.GetName());
 var options = new Options();
 executor.RunAll(listener, options, options);
 var result = await listener.Result.Task.WaitAsync(TimeSpan.FromMinutes(5));

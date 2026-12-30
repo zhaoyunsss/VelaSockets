@@ -17,7 +17,7 @@ function Format-Percent([double]$Value) {
 
 function Read-Trials([string]$HostName, [bool]$Short) {
     $name = if ($Short) { "$HostName-short.json" } else { "$HostName-net10.json" }
-    $run = Get-Content (Join-Path $Results $name) -Raw | ConvertFrom-Json
+    $run = & "$PSScriptRoot/Read-BenchmarkRun.ps1" (Join-Path $Results $name)
     $meta = $run.environment
     $plan = if ($Short) { '36/200/500' } else { '12/800/2200' }
     if ("$($meta.Rounds)/$($meta.WarmupMs)/$($meta.DurationMs)" -ne $plan -or
@@ -25,7 +25,7 @@ function Read-Trials([string]$HostName, [bool]$Short) {
         $meta.Address -ne '127.0.0.1' -or $meta.ReadSize -ne 16384 -or
         $run.samples.Count -ne $meta.Rounds * 3 * $run.selected.Count) { throw "Bad test conditions in $name" }
 
-    $engines = 'Socket','SpscSockets','SocketRepeat'
+    $engines = 'Socket','VelaSockets','SocketRepeat'
     $orders = '012','210','120','021','201','102'
     $stats = [ordered]@{}
     foreach ($scenario in $run.selected) {
@@ -46,7 +46,7 @@ function Read-Trials([string]$HostName, [bool]$Short) {
         }
         $a = @($rows | Where-Object Engine -eq Socket)
         $b = @($rows | Where-Object Engine -eq SocketRepeat)
-        $lib = @($rows | Where-Object Engine -eq SpscSockets)
+        $lib = @($rows | Where-Object Engine -eq VelaSockets)
         $raw = $a + $b
         $pairs = for ($i=0; $i -lt $meta.Rounds; $i++) {
             200 * $lib[$i].MiBs / ($a[$i].MiBs + $b[$i].MiBs)
@@ -119,7 +119,7 @@ $lines.Add('')
 $lines.Add('先按[主测试说明](README.md)构建。下列命令中的输出路径可自行指定。将两台机器的复测文件分别保存为 results/windows-short.json 和 results/linux-short.json 后，用 pwsh -File benchmarks/Stability.ps1 生成本页。')
 $lines.Add('')
 $lines.Add('~~~sh')
-$lines.Add("dotnet benchmarks/SpscSockets.Benchmarks/bin/Release/net10.0/SpscSockets.Benchmarks.dll --control --match-send --rounds=36 --warmup=200 --ms=500 --cases=$($cases -join ',') --out=artifacts/benchmarks/short.json")
+$lines.Add("dotnet benchmarks/VelaSockets.Benchmarks/bin/Release/net10.0/VelaSockets.Benchmarks.dll --control --match-send --rounds=36 --warmup=200 --ms=500 --cases=$($cases -join ',') --out=artifacts/benchmarks/short.json")
 $lines.Add('~~~')
 Set-Content -LiteralPath $Output -Value $lines -Encoding utf8
 Write-Output "Report written to $Output"

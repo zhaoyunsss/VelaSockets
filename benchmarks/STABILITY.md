@@ -39,5 +39,5 @@
 先按[主测试说明](README.md)构建。下列命令中的输出路径可自行指定。将两台机器的复测文件分别保存为 results/windows-short.json 和 results/linux-short.json 后，用 pwsh -File benchmarks/Stability.ps1 生成本页。
 
 ~~~sh
-dotnet benchmarks/SpscSockets.Benchmarks/bin/Release/net10.0/SpscSockets.Benchmarks.dll --control --match-send --rounds=36 --warmup=200 --ms=500 --cases=tcp64,tcp4096,tcp8x64,tcp-fanout,udp-text,udp-fixed --out=artifacts/benchmarks/short.json
+dotnet benchmarks/VelaSockets.Benchmarks/bin/Release/net10.0/VelaSockets.Benchmarks.dll --control --match-send --rounds=36 --warmup=200 --ms=500 --cases=tcp64,tcp4096,tcp8x64,tcp-fanout,udp-text,udp-fixed --out=artifacts/benchmarks/short.json
 ~~~

@@ -9,7 +9,7 @@
          Advisories for affected package versions remain errors. -->
     <WarningsNotAsErrors>$(WarningsNotAsErrors);NU1900</WarningsNotAsErrors>
     <IsPackable>false</IsPackable>
-    <Version>0.1.0-preview.3</Version>
+    <Version>0.1.0-preview.4</Version>
     <Authors>zhaoyun</Authors>
     <Copyright>Copyright (c) 2026 zhaoyun</Copyright>
     <RepositoryType>git</RepositoryType>

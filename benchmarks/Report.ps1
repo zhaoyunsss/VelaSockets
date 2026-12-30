@@ -91,7 +91,7 @@ function Add-ManagedResults {
     }
 }
 
-$lines.Add('# SpscSockets 应用层与同机性能')
+$lines.Add('# VelaSockets 应用层与同机性能')
 $lines.Add('')
 $lines.Add('Windows 和 Ubuntu 实体机各自在本机运行。使用相同驱动与系统 Socket 对照，同时记录独立的应用层计时和 TcpAgent、TcpServer 多连接压力测试。[方法与复现](README.md) · [生成脚本](Report.ps1) · [单项修改前后对照](COMPARISON.md) · [双机验收](INTEROP.md) · [首轮 21 项数据](results/preview-1/README.md) · [跨机 Wi-Fi 互通](WIFI.md)')
 $lines.Add('')
@@ -103,14 +103,14 @@ $lines.Add('## 同机原生对照')
 $lines.Add('')
 $lines.Add('![两平台各场景吞吐比例与波动范围](throughput.svg)')
 $lines.Add('')
-$lines.Add('原生 A 与 B 运行同一份代码，B/A 用来观察重复测量自身的变化。每轮轮换三个位置，速率、往返时间和每操作分配都取中位数。斜杠左侧是 A 和 B 的全部样本合并后的原生基线，右侧是 SpscSockets。吞吐和 CPU 比均以原生为 100%。吞吐越高越好，CPU、延迟和分配量越低越好。')
+$lines.Add('原生 A 与 B 运行同一份代码，B/A 用来观察重复测量自身的变化。每轮轮换三个位置，速率、往返时间和每操作分配都取中位数。斜杠左侧是 A 和 B 的全部样本合并后的原生基线，右侧是 VelaSockets。吞吐和 CPU 比均以原生为 100%。吞吐越高越好，CPU、延迟和分配量越低越好。')
 $lines.Add('')
 $lines.Add('配对列为每轮库速率除以当轮两次原生速率均值，依次列出最小值、中位数和最大值。不同的调度、内核缓冲、合并写入等因素都会影响结果。比值超过 100% 不足以证明库更快。90% 是本次排查单个场景的检查线。')
 $lines.Add('')
 
 foreach ($platform in 'windows','linux') {
     $path = Join-Path $Results "$platform-net10.json"
-    $data = Get-Content -LiteralPath $path -Raw | ConvertFrom-Json
+    $data = & "$PSScriptRoot/Read-BenchmarkRun.ps1" $path
     $meta = $data.environment
     $version = if ($meta.PSObject.Properties['Library']) { $meta.Library } else { '' }
     $plan = "$version/$($meta.Rounds)/$($meta.DurationMs)/$($meta.WarmupMs)/$($data.selected | ConvertTo-Json -Compress)"
@@ -136,7 +136,7 @@ foreach ($platform in 'windows','linux') {
     $rawSpread = @()
     $drift = @()
     $seen = @{}
-    $positions = 'Socket','SpscSockets','SocketRepeat'
+    $positions = 'Socket','VelaSockets','SocketRepeat'
     $permutations = '012','210','120','021','201','102'
     foreach ($scenario in $data.selected) {
         $name = $scenario.Name
@@ -145,7 +145,7 @@ foreach ($platform in 'windows','linux') {
         $rows = @($data.samples | Where-Object Case -eq $name)
         $a = @($rows | Where-Object Engine -eq 'Socket')
         $b = @($rows | Where-Object Engine -eq 'SocketRepeat')
-        $l = @($rows | Where-Object Engine -eq 'SpscSockets')
+        $l = @($rows | Where-Object Engine -eq 'VelaSockets')
         $n = $a + $b
         if ($a.Count -ne $meta.Rounds -or $b.Count -ne $meta.Rounds -or $l.Count -ne $meta.Rounds) {
             throw "Incomplete samples for $name."
@@ -248,7 +248,7 @@ $summary.Add('')
 $summary.Add('把每个场景看作一票，先在场景内取中位数，再跨场景取中位数。原生为 100%，吞吐比越高越好，CPU 时间比越低越好。同轮配对可减少慢速时段集中在某一组的影响。原生差异为同一轮内两次原生速率的绝对差除以两者平均值，再对所有轮次取中位数。')
 $summary.Add('')
 if ($version) {
-    $summary.Add("本轮使用 SpscSockets $version。每台机器记录 $($data.samples.Count) 组同机收发样本。另见[缩短轮换间隔的独立复测](STABILITY.md)，用于检查典型场景和偏离较大的结果。")
+    $summary.Add("本轮使用 VelaSockets $version。每台机器记录 $($data.samples.Count) 组同机收发样本。另见[缩短轮换间隔的独立复测](STABILITY.md)，用于检查典型场景和偏离较大的结果。")
     $summary.Add('')
 }
 $lines.InsertRange($summaryAt, $summary)

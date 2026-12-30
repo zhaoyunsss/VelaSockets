@@ -22,9 +22,9 @@ function Get-Link([string]$From, [string]$To) {
         [IO.Path]::GetFullPath($To)).Replace('\', '/')
 }
 
-$data = Get-Content -LiteralPath $InputFile -Raw | ConvertFrom-Json
+$data = & "$PSScriptRoot/Read-BenchmarkRun.ps1" $InputFile
 $plan = $data.Plan
-$engines = 'Socket','ServerOnly','SpscSockets'
+$engines = 'Socket','ServerOnly','VelaSockets'
 $names = @{
     'tcp64'='TCP 64 B'
     'tcp4096'='TCP 4 KiB'
@@ -68,7 +68,7 @@ foreach ($case in $plan.Cases) {
     }
     $raw = $groups.Socket
     $one = $groups.ServerOnly
-    $both = $groups.SpscSockets
+    $both = $groups.VelaSockets
     $pairs = for ($i=0; $i -lt $plan.Rounds; $i++) { 100 * $both.Values[$i] / $raw.Values[$i] }
     $range = $pairs | Measure-Object -Minimum -Maximum
     $reports.Add([pscustomobject]@{
@@ -85,7 +85,7 @@ $md.Add('本页用于检查跨机通信、数据完整性和实际链路的变�
 $md.Add('')
 $md.Add("通过局域网直接交换数据，Windows 一侧使用 Wi-Fi。SSH 只用于部署和启动。客户端为 $($data.Driver.OS) · $($data.Driver.Runtime)，服务端为 $($plan.Responder.OS) · $($plan.Responder.Runtime)。")
 $md.Add('')
-$md.Add("每项 $($plan.Rounds) 轮，共 $expected 组记录。原生组两端都用 System.Net.Sockets.Socket。单端组仅 Ubuntu 使用 SpscSockets。双端组 Windows 和 Ubuntu 都使用 SpscSockets。[原始 JSON]($(Get-Link $Output $InputFile)) · [测量方法与复现]($(Get-Link $Output (Join-Path $PSScriptRoot 'README.md'))) · [生成脚本]($(Get-Link $Output $PSCommandPath))")
+$md.Add("每项 $($plan.Rounds) 轮，共 $expected 组记录。原生组两端都用 System.Net.Sockets.Socket。单端组仅 Ubuntu 使用 VelaSockets。双端组 Windows 和 Ubuntu 都使用 VelaSockets。[原始 JSON]($(Get-Link $Output $InputFile)) · [测量方法与复现]($(Get-Link $Output (Join-Path $PSScriptRoot 'README.md'))) · [生成脚本]($(Get-Link $Output $PSCommandPath))")
 $md.Add('')
 $md.Add('![两端用库相对原生的吞吐比与同轮波动](wifi.svg)')
 $md.Add('')
@@ -129,7 +129,7 @@ foreach ($r in $reports | Where-Object { $_.Case.StartsWith('udp') }) {
 $md.Add('')
 $md.Add('UDP 超时阈值为 300 ms。单次请求或回复在哪一段丢失无法仅由超时确定。无线干扰、链路重传、CPU 调度、连接启动阶段都会影响结果。这里的单请求往返率和短时单向吞吐适用于本次网络环境，不能用来推断库在其他网络或网卡上的性能上限。')
 if ($BulkFile) {
-    $repeat = Get-Content -LiteralPath $BulkFile -Raw | ConvertFrom-Json
+    $repeat = & "$PSScriptRoot/Read-BenchmarkRun.ps1" $BulkFile
     $bp = $repeat.Plan
     if ($bp.Cases.Count -ne 2 -or $repeat.Samples.Count -ne 6 * $bp.Rounds) { throw 'Incomplete bulk test' }
     $md.Add('')
